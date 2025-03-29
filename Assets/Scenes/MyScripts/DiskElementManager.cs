@@ -4,11 +4,9 @@ using UnityEngine;
 public class DiskElementManager : MonoBehaviour
 {
     public static DiskElementManager instance;
-
-    public Transform center;
-    public float radius = 2.5f;
-    public float height = 0.55f;
-    public float repositionSpeed = 5f;
+    public Transform playinRing; // Objeto en la escena que representa el anillo
+    public Transform puntoCentro;
+    private float radio;
     public int maxEsferas = 18;
 
     private List<GameObject> elementosEnDisco = new List<GameObject>();
@@ -28,11 +26,12 @@ public class DiskElementManager : MonoBehaviour
         return true;
     }
 
-    public void AgregarEsferaAlDisco(GameObject esfera)
+    public void AgregarEsferaAlDisco(GameObject esfera, int posicion)
     {
         if (!elementosEnDisco.Contains(esfera))
         {
-            elementosEnDisco.Add(esfera);
+            Debug.Log("Agregando esfera al disco: " + esfera.name);
+            elementosEnDisco.Insert(posicion, esfera);
             ReposicionarEsferas();
         }
     }
@@ -46,57 +45,35 @@ public class DiskElementManager : MonoBehaviour
         }
     }
 
-    void ReposicionarEsferas()
+    public void ReposicionarEsferas()
     {
-        int count = elementosEnDisco.Count;
-        if (count == 0) return;
+        if (playinRing == null || elementosEnDisco.Count == 0) Debug.Log("No hay elementos en el disco.");
+        float radio = playinRing.localScale.x / 2f * 0.75f;
+        float anguloIncremento = 360f / elementosEnDisco.Count;
 
-        float angleStep = 360f / count;
-
-        for (int i = 0; i < count; i++)
+        for (int i = 0; i < elementosEnDisco.Count; i++)
         {
-            GameObject go = elementosEnDisco[i];
-            if (go == null) continue;
-
-            float radioEsfera = CalcularRadioEsfera(go);
-            float adjustedRadius = radius - radioEsfera;
-
-            float angle = angleStep * i * Mathf.Deg2Rad;
-            Vector3 offset = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * adjustedRadius;
-            Vector3 destino = center.position + offset;
-            destino.y = center.position.y + height;
-
-            StartCoroutine(MoverSuavemente(go.transform, destino));
+            float angulo = i * anguloIncremento * Mathf.Deg2Rad;
+            float x = puntoCentro.position.x;
+            float y = puntoCentro.position.y + radio * Mathf.Sin(angulo);
+            float z = puntoCentro.position.z + radio * Mathf.Cos(angulo);
+            
+            elementosEnDisco[i].transform.position = new Vector3(x, y, z);
         }
     }
 
-    float CalcularRadioEsfera(GameObject esfera)
-    {
-        Renderer rend = esfera.GetComponentInChildren<Renderer>();
-        if (rend != null)
-        {
-            return rend.bounds.extents.x;
+    public int PosIntermedia(Element e1, Element e2){
+        Debug.Log("Posicion intermedia de " + e1.id + " y " + e2.id);
+        if (posicion(e1) < posicion(e2)) return posicion(e1) + 1;
+        return posicion(e2) + 1;
+    }
+
+    public int posicion(Element e){
+        for (int i = 0; i < elementosEnDisco.Count; i++){
+            if (elementosEnDisco[i].GetComponent<Element>().id == e.id) return i;
         }
-        return 0.3f;
+        return -1;
     }
 
-    System.Collections.IEnumerator MoverSuavemente(Transform obj, Vector3 destino)
-    {
-        while (Vector3.Distance(obj.position, destino) > 0.01f)
-        {
-            obj.position = Vector3.MoveTowards(obj.position, destino, repositionSpeed * Time.deltaTime);
-            yield return null;
-        }
-        obj.position = destino;
-    }
-
-    public List<GameObject> ObtenerEsferasEnDisco()
-    {
-        return new List<GameObject>(elementosEnDisco);
-    }
-
-    public int ContadorEsferas()
-    {
-        return elementosEnDisco.Count;
-    }
+    public int countElements() => elementosEnDisco.Count;
 }

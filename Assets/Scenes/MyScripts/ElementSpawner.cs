@@ -14,7 +14,7 @@ public partial class ElementSpawner : MonoBehaviour
     public int initialElements = 6;
     private int highestElementIndex = 3;
     private static int elementCount = 0;
-    private Juego manager;
+    private DiskElementManager diskManager;
 
     private static Dictionary<string, int> elementTable = new Dictionary<string, int>
     {
@@ -35,7 +35,7 @@ public partial class ElementSpawner : MonoBehaviour
 
     void Start()
     {
-        manager = GameObject.Find("GameManager").GetComponent<Juego>();
+        diskManager = GameObject.Find("DiskManager").GetComponent<DiskElementManager>();
         instance = this;
         staticElementTable = elementTable;
         elementKeys = new List<string>(elementTable.Keys);
@@ -58,21 +58,20 @@ public partial class ElementSpawner : MonoBehaviour
                                playingRingSpawnPoint.forward * localOffset.z +
                                playingRingSpawnPoint.up * 0.55f;
 
-            SpawnElementAtPosition(worldPos, i);
+            SpawnElementAtPosition(worldPos, i, true);
         }
     }
 
-    void SpawnElementAtPosition(Vector3 position, int i)
+    void SpawnElementAtPosition(Vector3 position, int i, bool inicial = false)
     {
         string element = ElementSelector.GetRandomElement(false);
-        Debug.Log("Elemento seleccionado: " + element);
         GameObject newSphere = Instantiate(spherePrefab, position, Quaternion.identity, spawnArea);
         newSphere.GetComponent<Element>().SetElement(element);
+        if(inicial) newSphere.GetComponent<ElementMovement>().esInteractuable = false;
         int atomicNumber = newSphere.GetComponent<Element>().GetAtomicNumber();
-        Debug.Log("Número atómico asignado: " + atomicNumber);
-        ElementData data = new ElementData(atomicNumber, newSphere.GetComponent<Element>().GetID());
-        Debug.Log("Datos de elemento - AtomicNumber: " + data.atomicNumber + " ID: " + data.elementID);
-        manager.AgregarElemento(data, i);
+        if(newSphere == null) Debug.Log("Somos null");
+        if(diskManager == null) diskManager = GameObject.Find("DiskManager").GetComponent<DiskElementManager>();;
+        diskManager.AgregarEsferaAlDisco(newSphere, i);
     }
 
     public int GetHighestElementIndex() => highestElementIndex;
@@ -99,21 +98,33 @@ public partial class ElementSpawner : MonoBehaviour
 
     public int calcularPosicion(Vector3 particulaActual)
     {
+        GameObject spawnArea = GameObject.Find("SpawnArea");
+        if (spawnArea == null)
+        {
+            Debug.LogError("No se encontró el objeto SpawnArea en la escena.");
+            return -1;
+        }
+
         float menorDistancia = float.MaxValue;
         float segundaMenorDistancia = float.MaxValue;
         Transform hijoConMenorDistancia = null;
         Transform hijoConSegundaMenorDistancia = null;
-        foreach (Transform child in transform)
+        
+        Debug.Log("Cantidad de hijos en SpawnArea: " + spawnArea.transform.childCount);
+        
+        foreach (Transform child in spawnArea.transform)
         {
-            Debug.Log("pos Hijo: " + child.position);
-            if (child.position != particulaActual){
+            Debug.Log("Posición hijo: " + child.position);
+            if (child.position != particulaActual)
+            {
                 float distancia = Vector3.Distance(particulaActual, child.position);
                 if (distancia < menorDistancia)
                 {
+                    hijoConSegundaMenorDistancia = hijoConMenorDistancia;
                     segundaMenorDistancia = menorDistancia;
+
                     menorDistancia = distancia;
                     hijoConMenorDistancia = child;
-                    hijoConSegundaMenorDistancia = hijoConMenorDistancia;
                 }
                 else if (distancia < segundaMenorDistancia)
                 {
@@ -122,7 +133,41 @@ public partial class ElementSpawner : MonoBehaviour
                 }
             }
         }
-        Debug.Log("pos Hijo: " + hijoConMenorDistancia.position + " y " + hijoConSegundaMenorDistancia.position);
-        return manager.PosIntermedia(hijoConMenorDistancia.GetComponent<Element>(), hijoConSegundaMenorDistancia.GetComponent<Element>());
+
+        if (hijoConMenorDistancia == null || hijoConSegundaMenorDistancia == null)
+        {
+            Debug.LogError("No se encontraron suficientes hijos en SpawnArea para calcular la posición.");
+            return -1;
+        }
+
+        // Pintar los objetos de rojo
+        PintarDeRojo(hijoConMenorDistancia);
+        PintarDeRojo(hijoConSegundaMenorDistancia);
+
+        Debug.Log("Hijos más cercanos: " + hijoConMenorDistancia.position + " y " + hijoConSegundaMenorDistancia.position);
+        Element elem1 = hijoConMenorDistancia.GetComponent<Element>();
+        Element elem2 = hijoConSegundaMenorDistancia.GetComponent<Element>();
+        if (elem1 == null || elem2 == null)
+        {
+            Debug.LogError("Uno de los elementos en PosIntermedia es null.");
+            return -1;
+        }
+        if (diskManager == null) diskManager = GameObject.Find("DiskManager").GetComponent<DiskElementManager>();
+        return diskManager.PosIntermedia(elem1, elem2);
     }
+
+
+    private void PintarDeRojo(Transform objeto)
+    {
+        Renderer renderer = objeto.GetComponent<Renderer>();
+        if (renderer != null)
+        {
+            renderer.material.color = Color.red;
+        }
+        else
+        {
+            Debug.LogWarning("El objeto " + objeto.name + " no tiene un Renderer para cambiar de color.");
+        }
+    }
+
 }

@@ -114,7 +114,6 @@ public void PrepareNextElement()
     if (rb != null)
     {
         rb.useGravity = false;
-        rb.isKinematic = true;
         rb.constraints = RigidbodyConstraints.FreezeRotation;
     }
 
@@ -150,7 +149,7 @@ public void GrabElement()
     if (rb != null)
     {
         rb.useGravity = false;
-        rb.isKinematic = false;
+        rb.isKinematic = true;
         rb.constraints = RigidbodyConstraints.FreezeRotation;
     }
 

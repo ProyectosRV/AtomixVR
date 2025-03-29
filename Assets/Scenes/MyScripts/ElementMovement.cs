@@ -1,28 +1,30 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ElementMovement : MonoBehaviour
 {
     public float mouseSpeed = 5f;
     public bool esInteractuable = true;
-    private Juego manager;
     [HideInInspector] public bool isDragging = false;
     [HideInInspector] public Vector3 offset;
     
     private Plane movementPlane; // Plano para restringir movimiento en Y-Z
     private bool movido = false;
-    private bool ejecutado = false;
-    private GameObject ring;
+    private bool unavez = true;
     private int posicion;
+    private DiskElementManager diskManager;
+    private ElementSpawner managerSpawn;
+
 
     void Start()
     {
-        manager = GameObject.Find("GameManager").GetComponent<Juego>();
-        ring = GameObject.Find("SpawnArea");
+        managerSpawn = GameObject.Find("GameManager").GetComponent<ElementSpawner>();    
+        diskManager = GameObject.Find("DiskManager").GetComponent<DiskElementManager>();
     }
 
     void Update()
     {
-        if (isDragging)
+        if (unavez && isDragging)
         {
             movido = true;
             Vector3 mousePosition = GetMouseWorldPos();
@@ -31,22 +33,18 @@ public class ElementMovement : MonoBehaviour
                 new Vector3(transform.position.x, mousePosition.y + offset.y, mousePosition.z + offset.z),
                 mouseSpeed * Time.deltaTime
             );
-        }else if (movido && !isDragging && !ejecutado)
+        }else if (movido && !isDragging)
         {
-            ejecutado = true;
-            Element elemento = GetComponent<Element>();
-            Debug.Log(elemento.elementName);
-            // Crear un nuevo GameObject para almacenar la información del elemento
-            ElementData e = new ElementData(elemento.GetAtomicNumber(), elemento.GetID());
-            posicion = ring.GetComponent<ElementSpawner>().calcularPosicion(transform.position);
-            if (elemento != null && e != null)
-            {
-                manager.GetComponent<Juego>().AgregarElemento(e, 1);
+            unavez = false;
+            isDragging = false;
+            movido = false;
+            posicion = managerSpawn.calcularPosicion(transform.position);
+            if(posicion == -1){
+                Debug.LogError("Posicion no encontrada");
+                return;
             }
-            else
-            {
-                Debug.Log("No se encontró uno de los componentes necesarios en este GameObject.");
-            }
+            if (diskManager == null) diskManager = GameObject.Find("DiskManager").GetComponent<DiskElementManager>();
+            diskManager.AgregarEsferaAlDisco(gameObject, posicion);
         }
     }
 
