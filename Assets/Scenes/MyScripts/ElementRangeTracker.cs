@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 using System.Collections.Generic;
 
 public class ElementRangeTracker : MonoBehaviour
@@ -7,6 +8,7 @@ public class ElementRangeTracker : MonoBehaviour
 
     private int minAtomicNumber = int.MaxValue;
     private int maxAtomicNumber = int.MinValue;
+    private int elementosEnJuego = 0;
 
     void Awake()
     {
@@ -27,10 +29,10 @@ public class ElementRangeTracker : MonoBehaviour
 
             int atomicNumber = ElementSpawner.staticElementTable.ContainsKey(e.elementName) ? ElementSpawner.staticElementTable[e.elementName] : -1;
             if (atomicNumber == -1) continue;
-
             if (atomicNumber < minAtomicNumber) minAtomicNumber = atomicNumber;
             if (atomicNumber > maxAtomicNumber) maxAtomicNumber = atomicNumber;
         }
+        elementosEnJuego = elements.Length;
     }
 
     public int GetMin() => minAtomicNumber;
@@ -38,26 +40,15 @@ public class ElementRangeTracker : MonoBehaviour
 
     public string GetRandomElementInRange()
     {
-        UpdateRange();
-
-        int lowerBound = Mathf.Max(1, minAtomicNumber - 1);
-        int upperBound = Mathf.Min(maxAtomicNumber + 2, ElementSpawner.staticElementTable.Count);
-
-        List<string> possibleElements = new List<string>();
-        foreach (var pair in ElementSpawner.staticElementTable)
+        int nuevoIndice = 0;
+        if (elementosEnJuego == 0)
         {
-            if (pair.Value >= lowerBound && pair.Value <= upperBound)
-            {
-                possibleElements.Add(pair.Key);
-            }
+            Debug.Log("El tablero está vacío, generando átomo con número atómico <= 3.");
+            nuevoIndice = UnityEngine.Random.Range(1, 4);
+            return ElementSpawner.GetElementByIndex(nuevoIndice);
         }
-
-        if (possibleElements.Count == 0) return "H";
-        return possibleElements[Random.Range(0, possibleElements.Count)];
-    }
-
-    public string GetRandomWithSpecials()
-    {
-        return ElementSelector.GetRandomElement(true);
+        UpdateRange();
+        nuevoIndice = UnityEngine.Random.Range(Math.Max(0, maxAtomicNumber - 2), Math.Min(elementosEnJuego, maxAtomicNumber + 3));
+        return ElementSpawner.GetElementByIndex(nuevoIndice);
     }
 }

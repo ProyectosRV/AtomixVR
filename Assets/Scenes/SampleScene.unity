@@ -408,7 +408,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b0ed6c3b21f4ef49962b20e26cdc373, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  diskManager: {fileID: 1433741577}
 --- !u!1 &620938811
 GameObject:
   m_ObjectHideFlags: 0
@@ -609,6 +608,8 @@ MonoBehaviour:
   playinRing: {fileID: 1619372482}
   puntoCentro: {fileID: 1968986676}
   maxEsferas: 18
+  spherePrefab: {fileID: 7835829555627845837, guid: 2d337108d3abe5a479eacd0305ebc9ba, type: 3}
+  spawnArea: {fileID: 487685040}
 --- !u!4 &1433741578
 Transform:
   m_ObjectHideFlags: 0

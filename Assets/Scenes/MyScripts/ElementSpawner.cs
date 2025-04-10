@@ -15,6 +15,9 @@ public partial class ElementSpawner : MonoBehaviour
     private int highestElementIndex = 3;
     private static int elementCount = 0;
     private DiskElementManager diskManager;
+    private int masIniciales = 0;
+    private string elementoAnterior = "";
+    private bool comparar = false;
 
     private static Dictionary<string, int> elementTable = new Dictionary<string, int>
     {
@@ -64,14 +67,23 @@ public partial class ElementSpawner : MonoBehaviour
 
     void SpawnElementAtPosition(Vector3 position, int i, bool inicial = false)
     {
-        string element = ElementSelector.GetRandomElement(false);
+        string element;
+        do{
+            element = ElementSelector.GetRandomElement(false);
+        }while((element == "+" && (masIniciales > 2 || i == 0 || i == initialElements - 1)) ||
+                (comparar && element == elementoAnterior));
+        if(comparar) comparar = false;
+        if(element == "+"){
+            comparar = true;
+        }else{
+            elementoAnterior = element;
+        }
         GameObject newSphere = Instantiate(spherePrefab, position, Quaternion.identity, spawnArea);
         newSphere.GetComponent<Element>().SetElement(element);
         if(inicial) newSphere.GetComponent<ElementMovement>().esInteractuable = false;
-        int atomicNumber = newSphere.GetComponent<Element>().GetAtomicNumber();
         if(newSphere == null) Debug.Log("Somos null");
         if(diskManager == null) diskManager = GameObject.Find("DiskManager").GetComponent<DiskElementManager>();;
-        diskManager.AgregarEsferaAlDisco(newSphere, i);
+        diskManager.AgregarEsferaAlDisco(newSphere, i, true);
     }
 
     public int GetHighestElementIndex() => highestElementIndex;
@@ -140,10 +152,6 @@ public partial class ElementSpawner : MonoBehaviour
             return -1;
         }
 
-        // Pintar los objetos de rojo
-        PintarDeRojo(hijoConMenorDistancia);
-        PintarDeRojo(hijoConSegundaMenorDistancia);
-
         Debug.Log("Hijos más cercanos: " + hijoConMenorDistancia.position + " y " + hijoConSegundaMenorDistancia.position);
         Element elem1 = hijoConMenorDistancia.GetComponent<Element>();
         Element elem2 = hijoConSegundaMenorDistancia.GetComponent<Element>();
@@ -156,18 +164,15 @@ public partial class ElementSpawner : MonoBehaviour
         return diskManager.PosIntermedia(elem1, elem2);
     }
 
-
-    private void PintarDeRojo(Transform objeto)
+    public static string GetElementByIndex(int index)
     {
-        Renderer renderer = objeto.GetComponent<Renderer>();
-        if (renderer != null)
+        foreach (var kvp in elementTable)
         {
-            renderer.material.color = Color.red;
+            if (kvp.Value == index)
+            {
+                return kvp.Key;
+            }
         }
-        else
-        {
-            Debug.LogWarning("El objeto " + objeto.name + " no tiene un Renderer para cambiar de color.");
-        }
+        return null;
     }
-
-}
+}   
