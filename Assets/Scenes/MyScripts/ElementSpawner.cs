@@ -87,7 +87,7 @@ public partial class ElementSpawner : MonoBehaviour
         if(inicial) newSphere.GetComponent<ElementMovement>().esInteractuable = false;
         if(newSphere == null) Debug.Log("Somos null");
         if(diskManager == null) diskManager = GameObject.Find("DiskManager").GetComponent<DiskElementManager>();;
-        diskManager.AgregarEsferaAlDisco(newSphere, i, true);
+        diskManager.AgregarEsferaAlDisco(newSphere, i, true, false);
     }
 
     public int GetHighestElementIndex() => highestElementIndex;

@@ -44,8 +44,7 @@ public class ElementMovement : MonoBehaviour
                 return;
             }
             if (diskManager == null) diskManager = GameObject.Find("DiskManager").GetComponent<DiskElementManager>();
-            diskManager.AgregarEsferaAlDisco(gameObject, posicion);
-            StartCoroutine(diskManager.generarSiguienteEsfera());
+            diskManager.AgregarEsferaAlDisco(gameObject, posicion, false, true);
         }
     }
 

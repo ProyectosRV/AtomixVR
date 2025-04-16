@@ -77,7 +77,7 @@ public class ReturnToGrabPoint : MonoBehaviour
                 transform.position = snapPosition;
 
                 placed = true;
-                DiskElementManager.instance.AgregarEsferaAlDisco(gameObject, DiskElementManager.instance.countElements() - 1);
+                //DiskElementManager.instance.AgregarEsferaAlDisco(gameObject, DiskElementManager.instance.countElements() - 1);
                 spawner.OnElementPlaced();
                 FindFirstObjectByType<ElementReactionManager>()?.CheckReactions(gameObject);
                 Destroy(this);

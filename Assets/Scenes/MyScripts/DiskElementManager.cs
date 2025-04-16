@@ -25,22 +25,22 @@ public class DiskElementManager : MonoBehaviour
     }
 
     public IEnumerator generarSiguienteEsfera(){
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(1f);
         Debug.Log("generarSiguienteEsfera");
-        if(masEsperar){
-            masEsperar = false;
-            StartCoroutine(esperarYSpawnear(1.5f));
-        }else{
-            StartCoroutine(esperarYSpawnear(0f));
+        while(masEsperar){
+            Debug.Log("webadas");
+            yield return new WaitForSeconds(0.25f);
         }
+        Debug.Log("BUCLE JAJA");
+        StartCoroutine(esperarYSpawnear());
     }
 
-    private IEnumerator esperarYSpawnear(float segundos){
-        yield return new WaitForSeconds(segundos);
+    private IEnumerator esperarYSpawnear(){
         GameObject newSphere = Instantiate(spherePrefab, grabPoint.position, Quaternion.identity, spawnArea);
         string element = ElementSelector.GetRandomElement(true);
         newSphere.GetComponent<Element>().SetElement(element);
         newSphere.GetComponent<ElementMovement>().esInteractuable = true;
+        yield return new WaitForSeconds(0.5f);
     }
 
     public bool PuedeAgregarEsfera(GameObject esfera)
@@ -52,7 +52,7 @@ public class DiskElementManager : MonoBehaviour
         return true;
     }
 
-    public void AgregarEsferaAlDisco(GameObject esfera, int posicion, bool inicial = false)
+    public void AgregarEsferaAlDisco(GameObject esfera, int posicion, bool inicial = false, bool agregar = false)
     {
         if (!elementosEnDisco.Contains(esfera))
         {
@@ -61,15 +61,19 @@ public class DiskElementManager : MonoBehaviour
             imprimirLista();
             ReposicionarEsferas();
             if(!inicial){
-                StartCoroutine(EsperarReaccionar(1f));
+                StartCoroutine(EsperarReaccionar(1f, agregar));
             }
         }
     }
 
-    private IEnumerator EsperarReaccionar(float segundos)
+    private IEnumerator EsperarReaccionar(float segundos, bool generar)
     {
         yield return new WaitForSeconds(segundos);
         yield return StartCoroutine(Reaccionar());
+        Debug.Log("Fin EsperarReaccionar: " + masEsperar);
+        if(generar){
+            yield return esperarYSpawnear();
+        }
     }
 
     public void EliminarEsfera(GameObject esfera)
@@ -175,18 +179,21 @@ public class DiskElementManager : MonoBehaviour
                 GameObject vecinoIzq = i > 0 ? elementosEnDisco[i - 1] : elementosEnDisco[elementosEnDisco.Count - 1];
                 GameObject vecinoDer = i < elementosEnDisco.Count - 1 ? elementosEnDisco[i + 1] : elementosEnDisco[0];
                 if(vecinoIzq.GetComponent<Element>().elementName == vecinoDer.GetComponent<Element>().elementName && vecinoIzq.GetComponent<Element>().elementName != "+" && vecinoIzq.GetComponent<Element>().elementName != "-"){
+                    masEsperar = true;
                     numeroReacciones++;
                     Debug.Log("Fusionando: " + vecinoIzq.name + " y " + vecinoDer.name + " con " + elementosEnDisco[i].GetComponent<Element>().elementName);
                     yield return StartCoroutine(fusionar(vecinoIzq, vecinoDer, elementosEnDisco[i]));
+                    Debug.Log("Fin fusion");
                     i = 0;
                 }
             }
         }
 
         if(numeroReacciones > 0){
-            masEsperar = true;
             ReposicionarEsferas();
         }
+        Debug.Log("Fin Reacciones");
+        masEsperar = false;
     }
 
     private IEnumerator fusionar(GameObject vecinoIzq, GameObject vecinoDer, GameObject atomoMedio)
@@ -314,7 +321,7 @@ public class DiskElementManager : MonoBehaviour
         yield return new WaitForSeconds(0.75f);
         Destroy(atomoMedio);
         
-        yield return new WaitForSeconds(0.35f);
+        yield return new WaitForSeconds(0.525f);
         newSphere.SetActive(true);
         
         Destroy(atomoIzq);
