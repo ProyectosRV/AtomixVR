@@ -3283,7 +3283,6 @@ GameObject:
   m_Component:
   - component: {fileID: 492853508}
   - component: {fileID: 492853507}
-  - component: {fileID: 492853509}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -3323,18 +3322,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &492853509
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 492853506}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b0ed6c3b21f4ef49962b20e26cdc373, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &492924366
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11043,11 +11030,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea475cf6f405c5449a3f8a8c99f1942f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  center: {fileID: 1968986676}
-  radius: 2.5
-  height: 0.55
-  repositionSpeed: 5
+  playinRing: {fileID: 1619372482}
+  puntoCentro: {fileID: 1968986676}
   maxEsferas: 18
+  spherePrefab: {fileID: 7835829555627845837, guid: 2d337108d3abe5a479eacd0305ebc9ba, type: 3}
+  spawnArea: {fileID: 487685040}
+  grabPoint: {fileID: 1968986676}
 --- !u!4 &1433741578
 Transform:
   m_ObjectHideFlags: 0
