@@ -1,15 +1,20 @@
 using System.Collections.Generic;
 using UnityEngine;
+using System.Collections;
+using System;
 
 public class DiskElementManager : MonoBehaviour
 {
     public static DiskElementManager instance;
-
-    public Transform center;
-    public float radius = 2.5f;
-    public float height = 0.55f;
-    public float repositionSpeed = 5f;
+    public Transform playinRing; // Objeto en la escena que representa el anillo
+    public Transform puntoCentro;
+    private float radio;
     public int maxEsferas = 18;
+    public GameObject spherePrefab;
+    public Transform spawnArea;
+    private bool masEsperar = false;
+    private float nuevaEscala = 1.0f;
+    public Transform grabPoint;
 
     private List<GameObject> elementosEnDisco = new List<GameObject>();
 
@@ -17,6 +22,25 @@ public class DiskElementManager : MonoBehaviour
     {
         if (instance == null) instance = this;
         else Destroy(gameObject);
+    }
+
+    public IEnumerator generarSiguienteEsfera(){
+        yield return new WaitForSeconds(1f);
+        Debug.Log("generarSiguienteEsfera");
+        while(masEsperar){
+            Debug.Log("webadas");
+            yield return new WaitForSeconds(0.25f);
+        }
+        Debug.Log("BUCLE JAJA");
+        StartCoroutine(esperarYSpawnear());
+    }
+
+    private IEnumerator esperarYSpawnear(){
+        GameObject newSphere = Instantiate(spherePrefab, grabPoint.position, Quaternion.identity, spawnArea);
+        string element = ElementSelector.GetRandomElement(true);
+        newSphere.GetComponent<Element>().SetElement(element);
+        newSphere.GetComponent<ElementMovement>().esInteractuable = true;
+        yield return new WaitForSeconds(0.5f);
     }
 
     public bool PuedeAgregarEsfera(GameObject esfera)
@@ -28,12 +52,27 @@ public class DiskElementManager : MonoBehaviour
         return true;
     }
 
-    public void AgregarEsferaAlDisco(GameObject esfera)
+    public void AgregarEsferaAlDisco(GameObject esfera, int posicion, bool inicial = false, bool agregar = false)
     {
         if (!elementosEnDisco.Contains(esfera))
         {
-            elementosEnDisco.Add(esfera);
+            Debug.Log("Agregando esfera al disco: " + esfera.name);
+            elementosEnDisco.Insert(posicion, esfera);
+            imprimirLista();
             ReposicionarEsferas();
+            if(!inicial){
+                StartCoroutine(EsperarReaccionar(1f, agregar));
+            }
+        }
+    }
+
+    private IEnumerator EsperarReaccionar(float segundos, bool generar)
+    {
+        yield return new WaitForSeconds(segundos);
+        yield return StartCoroutine(Reaccionar());
+        Debug.Log("Fin EsperarReaccionar: " + masEsperar);
+        if(generar){
+            yield return esperarYSpawnear();
         }
     }
 
@@ -46,57 +85,255 @@ public class DiskElementManager : MonoBehaviour
         }
     }
 
-    void ReposicionarEsferas()
+    public void ReposicionarEsferas()
     {
-        int count = elementosEnDisco.Count;
-        if (count == 0) return;
-
-        float angleStep = 360f / count;
-
-        for (int i = 0; i < count; i++)
+        if (playinRing == null || elementosEnDisco.Count == 0)
         {
-            GameObject go = elementosEnDisco[i];
-            if (go == null) continue;
+            Debug.Log("No hay elementos en el disco.");
+            return;
+        }
 
-            float radioEsfera = CalcularRadioEsfera(go);
-            float adjustedRadius = radius - radioEsfera;
+        float radio = playinRing.localScale.x / 2f * 0.75f;
+        float anguloIncremento = 360f / elementosEnDisco.Count;
+        float escalaMinima = 0.3f;
 
-            float angle = angleStep * i * Mathf.Deg2Rad;
-            Vector3 offset = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * adjustedRadius;
-            Vector3 destino = center.position + offset;
-            destino.y = center.position.y + height;
+        // Cambiar escala solo si hay 10 o más elementos
+        if (elementosEnDisco.Count >= 10)
+        {
+            // Por cada elemento adicional, reducir un poco el tamaño
+            float factorReduccion = (elementosEnDisco.Count - 9) * 0.03f;
+            nuevaEscala = Mathf.Max(escalaMinima, 1.0f - factorReduccion);
+        }else{
+            nuevaEscala = 1.0f;
+        }
 
-            StartCoroutine(MoverSuavemente(go.transform, destino));
+        for (int i = 0; i < elementosEnDisco.Count; i++)
+        {
+            float angulo = i * anguloIncremento * Mathf.Deg2Rad;
+            float x = puntoCentro.position.x;
+            float y = puntoCentro.position.y + radio * Mathf.Sin(angulo);
+            float z = puntoCentro.position.z + radio * Mathf.Cos(angulo);
+
+            Vector3 targetPosition = new Vector3(x, y, z);
+            GameObject esfera = elementosEnDisco[i];
+
+            // Aplicar nueva escala
+            esfera.transform.localScale = new Vector3(nuevaEscala, nuevaEscala, nuevaEscala);
+
+            // Mover suavemente a la nueva posición
+            StartCoroutine(MoverSuavemente(esfera.transform, targetPosition, 1.5f));
         }
     }
 
-    float CalcularRadioEsfera(GameObject esfera)
-    {
-        Renderer rend = esfera.GetComponentInChildren<Renderer>();
-        if (rend != null)
-        {
-            return rend.bounds.extents.x;
-        }
-        return 0.3f;
-    }
 
-    System.Collections.IEnumerator MoverSuavemente(Transform obj, Vector3 destino)
+
+    private IEnumerator MoverSuavemente(Transform objeto, Vector3 destino, float duracion)
     {
-        while (Vector3.Distance(obj.position, destino) > 0.01f)
+        Vector3 inicio = objeto.position;
+        float tiempo = 0f;
+
+        while (tiempo < duracion)
         {
-            obj.position = Vector3.MoveTowards(obj.position, destino, repositionSpeed * Time.deltaTime);
+            tiempo += Time.deltaTime;
+            float t = tiempo / duracion;
+            t = Mathf.SmoothStep(0f, 1f, t); // Suaviza el movimiento
+            objeto.position = Vector3.Slerp(inicio, destino, t);
             yield return null;
         }
-        obj.position = destino;
+
+        objeto.position = destino;
     }
 
-    public List<GameObject> ObtenerEsferasEnDisco()
-    {
-        return new List<GameObject>(elementosEnDisco);
+    public int PosIntermedia(Element e1, Element e2){
+        int count = elementosEnDisco.Count;
+        int pos1 = posicion(e1);
+        int pos2 = posicion(e2);
+
+        if ((pos1 == count - 1 && pos2 == 0) || (pos1 == 0 && pos2 == count - 1))
+            return 0;
+
+        if (pos1 < pos2)
+            return (pos1 + 1) % count;
+
+        return (pos2 + 1) % count;
     }
 
-    public int ContadorEsferas()
+
+    public int posicion(Element e){
+        for (int i = 0; i < elementosEnDisco.Count; i++){
+            if (elementosEnDisco[i].GetComponent<Element>().id == e.id) return i;
+        }
+        return -1;
+    }
+
+    public int countElements() => elementosEnDisco.Count;
+
+    private IEnumerator Reaccionar(){
+        if(elementosEnDisco.Count == (maxEsferas + 2)){
+            //TODO GAME OVER
+            yield break;
+        }
+        int numeroReacciones = 0;
+        for (int i = 0; i < elementosEnDisco.Count; i++){
+            if(elementosEnDisco[i].GetComponent<Element>().elementName == "+"){
+                GameObject vecinoIzq = i > 0 ? elementosEnDisco[i - 1] : elementosEnDisco[elementosEnDisco.Count - 1];
+                GameObject vecinoDer = i < elementosEnDisco.Count - 1 ? elementosEnDisco[i + 1] : elementosEnDisco[0];
+                if(vecinoIzq.GetComponent<Element>().elementName == vecinoDer.GetComponent<Element>().elementName && vecinoIzq.GetComponent<Element>().elementName != "+" && vecinoIzq.GetComponent<Element>().elementName != "-"){
+                    masEsperar = true;
+                    numeroReacciones++;
+                    Debug.Log("Fusionando: " + vecinoIzq.name + " y " + vecinoDer.name + " con " + elementosEnDisco[i].GetComponent<Element>().elementName);
+                    yield return StartCoroutine(fusionar(vecinoIzq, vecinoDer, elementosEnDisco[i]));
+                    Debug.Log("Fin fusion");
+                    i = 0;
+                }
+            }
+        }
+
+        if(numeroReacciones > 0){
+            ReposicionarEsferas();
+        }
+        Debug.Log("Fin Reacciones");
+        masEsperar = false;
+    }
+
+    private IEnumerator fusionar(GameObject vecinoIzq, GameObject vecinoDer, GameObject atomoMedio)
     {
-        return elementosEnDisco.Count;
+        Element elementoMedio = atomoMedio.GetComponent<Element>();
+        int posMedio = posicion(elementoMedio);
+        int posVecinoIzq = posicion(vecinoIzq.GetComponent<Element>());
+        int posVecinoDer = posicion(vecinoDer.GetComponent<Element>());
+
+        // Calcular el índice correcto de inserción ANTES de eliminar
+        int indiceInsercion = Mathf.Min(posVecinoIzq, posVecinoDer, posMedio);
+
+        // Eliminar los elementos en orden descendente
+        List<int> indices = new List<int> { posVecinoIzq, posVecinoDer, posMedio };
+        indices.Sort((a, b) => b.CompareTo(a)); // Ordenar descendente
+
+        foreach (int i in indices)
+        {
+            if (i >= 0 && i < elementosEnDisco.Count)
+                elementosEnDisco.RemoveAt(i);
+        }
+
+        Debug.Log("ANTES");
+        imprimirLista();
+
+        // Esperar la fusión inicial y obtener el nuevo átomo
+        GameObject nuevoAtomo = null;
+        yield return StartCoroutine(EsperarYCombinar(
+            atomoMedio, vecinoIzq, vecinoDer,
+            1f, true, indiceInsercion,
+            result => nuevoAtomo = result
+        ));
+
+        if (nuevoAtomo == null || !elementosEnDisco.Contains(nuevoAtomo)) yield break;
+
+        // Obtener la posición real del nuevo átomo en la lista
+        int posNuevo = elementosEnDisco.IndexOf(nuevoAtomo);
+        GameObject atomoActual = nuevoAtomo;
+
+        // Bucle de fusiones adicionales
+        int posIzq = (posNuevo - 1 + elementosEnDisco.Count) % elementosEnDisco.Count;
+        int posDer = (posNuevo + 1) % elementosEnDisco.Count;
+
+        while (
+            elementosEnDisco[posIzq].GetComponent<Element>().elementName ==
+            elementosEnDisco[posDer].GetComponent<Element>().elementName &&
+            posIzq != posDer &&
+            elementosEnDisco[posIzq].GetComponent<Element>().elementName != "+" &&
+            elementosEnDisco[posIzq].GetComponent<Element>().elementName != "-")
+        {
+            Debug.Log("Fusionando: " + elementosEnDisco[posIzq].name + " y " + elementosEnDisco[posDer].name);
+
+            // Recolectar y ordenar índices a eliminar
+            List<int> indicesCadena = new List<int> { posIzq, posDer, posNuevo };
+            indicesCadena.Sort((a, b) => b.CompareTo(a));
+
+            GameObject atomoIzq = elementosEnDisco[posIzq];
+            GameObject atomoDer = elementosEnDisco[posDer];
+
+            foreach (int i in indicesCadena)
+            {
+                if (i >= 0 && i < elementosEnDisco.Count)
+                    elementosEnDisco.RemoveAt(i);
+            }
+
+            Debug.Log("Actual: " + posNuevo);
+            Debug.Log("Izq: " + posIzq +" Der: " + posDer);
+
+            int nuevoIndice = Mathf.Min(posIzq, posDer, posNuevo);
+
+            GameObject nuevoAtomEnCadena = null;
+            yield return StartCoroutine(EsperarYCombinar(atomoActual, atomoIzq, atomoDer, 1f, false, nuevoIndice,
+                result => nuevoAtomEnCadena = result
+            ));
+
+            if (nuevoAtomEnCadena == null || !elementosEnDisco.Contains(nuevoAtomEnCadena)) yield break;
+
+            atomoActual = nuevoAtomEnCadena;
+            posNuevo = elementosEnDisco.IndexOf(atomoActual);
+
+            posIzq = (posNuevo - 1 + elementosEnDisco.Count) % elementosEnDisco.Count;
+            posDer = (posNuevo + 1) % elementosEnDisco.Count;
+            Debug.Log("NUEVO Actual: " + posNuevo);
+            Debug.Log("NUEVO Izq: " + posIzq + " Der: " + posDer);
+        }
+    }
+
+
+    private IEnumerator EsperarYCombinar(GameObject atomoMedio, GameObject atomoIzq, GameObject atomoDer, float tiempo, bool primeraReaccion, int index, Action<GameObject> onFusionCompletada)
+    {
+        Vector3 posicionMedia = atomoMedio.transform.position;
+        Element elementoMedio = atomoMedio.GetComponent<Element>();
+
+        GameObject newSphere = Instantiate(spherePrefab, posicionMedia, Quaternion.identity, spawnArea);
+        newSphere.SetActive(false);
+
+        string newElement = "";
+        if (primeraReaccion)
+            newElement = ElementSpawner.GetElementByAtomicNumber(atomoIzq.GetComponent<Element>().atomicNumber + 1);
+        else if (atomoIzq.GetComponent<Element>().atomicNumber < elementoMedio.atomicNumber)
+            newElement = ElementSpawner.GetElementByAtomicNumber(elementoMedio.atomicNumber + 1);
+        else
+            newElement = ElementSpawner.GetElementByAtomicNumber(atomoIzq.GetComponent<Element>().atomicNumber + 2);
+
+        newSphere.GetComponent<Element>().SetElement(newElement);
+        newSphere.GetComponent<ElementMovement>().esInteractuable = false;
+        newSphere.transform.localScale = new Vector3(nuevaEscala, nuevaEscala, nuevaEscala);
+
+        // Asegúrate de que el índice sea válido antes de insertar
+        Debug.Log("Index: " + index);
+        if (index >= 0 && index < elementosEnDisco.Count){
+            elementosEnDisco.Insert(index, newSphere);
+        }else{
+            elementosEnDisco.Add(newSphere);
+        }
+
+        Debug.Log("DESPUES");
+        imprimirLista();
+        yield return new WaitForSeconds(tiempo);
+
+        // Mover los átomos hacia la nueva posición
+        StartCoroutine(MoverSuavemente(atomoIzq.transform, posicionMedia, 1f));
+        StartCoroutine(MoverSuavemente(atomoDer.transform, posicionMedia, 1f));
+        
+        yield return new WaitForSeconds(0.75f);
+        Destroy(atomoMedio);
+        
+        yield return new WaitForSeconds(0.525f);
+        newSphere.SetActive(true);
+        
+        Destroy(atomoIzq);
+        Destroy(atomoDer);
+        
+        // Llamar a la acción una vez completada la fusión
+        onFusionCompletada?.Invoke(newSphere);
+    }
+
+    private void imprimirLista(){
+        foreach (GameObject element in elementosEnDisco){
+            Debug.Log(element.GetComponent<Element>().elementName + " : " + element.transform.position + " : " + posicion(element.GetComponent<Element>()));
+        }
     }
 }

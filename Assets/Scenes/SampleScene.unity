@@ -12568,6 +12568,7 @@ Transform:
   - {fileID: 700364031}
   - {fileID: 1968986676}
   - {fileID: 487685040}
+  - {fileID: 1822274652}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!54 &1619372483
@@ -14071,12 +14072,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1822274650}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.39, y: 2.06, z: 0.4}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: -0.16500007, y: -22.7, z: 0.0016666701}
+  m_LocalScale: {x: 10, y: 0.16666663, z: 0.16666667}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1619372482}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1833271956
 PrefabInstance:
@@ -15223,7 +15224,6 @@ GameObject:
   - component: {fileID: 1963361164}
   - component: {fileID: 1963361163}
   - component: {fileID: 1963361162}
-  - component: {fileID: 1963361166}
   m_Layer: 0
   m_Name: MainCamera
   m_TagString: MainCamera
@@ -15349,21 +15349,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
---- !u!114 &1963361166
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1963361161}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1178d7d6349506f4b86f79b53bb1addc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  rotateSpeed: 50
-  zoomSpeed: 10
-  moveSpeed: 5
 --- !u!1 &1968986675
 GameObject:
   m_ObjectHideFlags: 0
@@ -15390,7 +15375,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 10, y: 0.16666663, z: 0.16666667}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1619372482}
@@ -17116,7 +17101,6 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 492853508}
   - {fileID: 1619372482}
-  - {fileID: 1822274652}
   - {fileID: 338013412}
   - {fileID: 1561101945}
   - {fileID: 1441123318}

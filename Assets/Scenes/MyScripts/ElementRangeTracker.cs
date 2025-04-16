@@ -1,12 +1,14 @@
 using UnityEngine;
+using System;
 using System.Collections.Generic;
 
 public class ElementRangeTracker : MonoBehaviour
 {
     public static ElementRangeTracker instance;
 
-    private int minAtomicNumber = int.MaxValue;
-    private int maxAtomicNumber = int.MinValue;
+    private static int minAtomicNumber = int.MaxValue;
+    private static int maxAtomicNumber = int.MinValue;
+    private static int elementosEnJuego = 0;
 
     void Awake()
     {
@@ -14,7 +16,7 @@ public class ElementRangeTracker : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    public void UpdateRange()
+    public static void UpdateRange()
     {
         GameObject[] elements = GameObject.FindGameObjectsWithTag("Element");
         minAtomicNumber = int.MaxValue;
@@ -27,37 +29,25 @@ public class ElementRangeTracker : MonoBehaviour
 
             int atomicNumber = ElementSpawner.staticElementTable.ContainsKey(e.elementName) ? ElementSpawner.staticElementTable[e.elementName] : -1;
             if (atomicNumber == -1) continue;
-
             if (atomicNumber < minAtomicNumber) minAtomicNumber = atomicNumber;
             if (atomicNumber > maxAtomicNumber) maxAtomicNumber = atomicNumber;
         }
+        elementosEnJuego = elements.Length;
     }
 
     public int GetMin() => minAtomicNumber;
     public int GetMax() => maxAtomicNumber;
 
-    public string GetRandomElementInRange()
+    public static string GetRandomElementInRange()
     {
-        UpdateRange();
-
-        int lowerBound = Mathf.Max(1, minAtomicNumber - 1);
-        int upperBound = Mathf.Min(maxAtomicNumber + 2, ElementSpawner.staticElementTable.Count);
-
-        List<string> possibleElements = new List<string>();
-        foreach (var pair in ElementSpawner.staticElementTable)
+        int nuevoIndice = 0;
+        if (elementosEnJuego == 0)
         {
-            if (pair.Value >= lowerBound && pair.Value <= upperBound)
-            {
-                possibleElements.Add(pair.Key);
-            }
+            nuevoIndice = UnityEngine.Random.Range(1, 4);
+            return ElementSpawner.GetElementByAtomicNumber(nuevoIndice);
         }
-
-        if (possibleElements.Count == 0) return "H";
-        return possibleElements[Random.Range(0, possibleElements.Count)];
-    }
-
-    public string GetRandomWithSpecials()
-    {
-        return ElementSelector.GetRandomElement(true);
+        UpdateRange();
+        nuevoIndice = UnityEngine.Random.Range(Math.Max(0, minAtomicNumber - 1), Math.Max(3, maxAtomicNumber - 2));
+        return ElementSpawner.GetElementByAtomicNumber(nuevoIndice);
     }
 }

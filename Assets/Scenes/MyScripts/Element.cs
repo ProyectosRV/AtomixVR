@@ -26,11 +26,20 @@ public void SetElement(string name)
 
     Color GetColorForElement(string element)
     {
-        int hash = element.GetHashCode();
-        float r = (hash & 0xFF) / 255f;
-        float g = ((hash >> 8) & 0xFF) / 255f;
-        float b = ((hash >> 16) & 0xFF) / 255f;
-        return new Color(r, g, b);
+        if (element == "+")
+            return new Color(0.8f, 0.0f, 0.0f); // Rojo fuerte
+        if (element == "-")
+            return new Color(0.2f, 0.4f, 0.8f); // Azul más frío
+
+        int hash = Mathf.Abs(element.GetHashCode());
+
+        // Hue espaciado mejor usando saltos de primos
+        float hue = ((hash * 37) % 360) / 360f;
+
+        float saturation = 1f; // máxima saturación
+        float value = 1f;      // máxima intensidad
+
+        return Color.HSVToRGB(hue, saturation, value);
     }
 
     public int GetAtomicNumber() => atomicNumber;
