@@ -162,7 +162,7 @@ public void GrabElement()
     if (move != null)
     {
         move.enabled = true;
-        move.esInteractuable = true; // 🔥 ESTA LÍNEA es la clave
+        move.esInteractuable = true;
     }
 
     // ✅ Añadir retorno al punto de origen si no se coloca bien

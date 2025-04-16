@@ -610,6 +610,7 @@ MonoBehaviour:
   maxEsferas: 18
   spherePrefab: {fileID: 7835829555627845837, guid: 2d337108d3abe5a479eacd0305ebc9ba, type: 3}
   spawnArea: {fileID: 487685040}
+  grabPoint: {fileID: 1968986676}
 --- !u!4 &1433741578
 Transform:
   m_ObjectHideFlags: 0

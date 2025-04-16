@@ -6,9 +6,9 @@ public class ElementRangeTracker : MonoBehaviour
 {
     public static ElementRangeTracker instance;
 
-    private int minAtomicNumber = int.MaxValue;
-    private int maxAtomicNumber = int.MinValue;
-    private int elementosEnJuego = 0;
+    private static int minAtomicNumber = int.MaxValue;
+    private static int maxAtomicNumber = int.MinValue;
+    private static int elementosEnJuego = 0;
 
     void Awake()
     {
@@ -16,7 +16,7 @@ public class ElementRangeTracker : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    public void UpdateRange()
+    public static void UpdateRange()
     {
         GameObject[] elements = GameObject.FindGameObjectsWithTag("Element");
         minAtomicNumber = int.MaxValue;
@@ -38,17 +38,16 @@ public class ElementRangeTracker : MonoBehaviour
     public int GetMin() => minAtomicNumber;
     public int GetMax() => maxAtomicNumber;
 
-    public string GetRandomElementInRange()
+    public static string GetRandomElementInRange()
     {
         int nuevoIndice = 0;
         if (elementosEnJuego == 0)
         {
-            Debug.Log("El tablero está vacío, generando átomo con número atómico <= 3.");
             nuevoIndice = UnityEngine.Random.Range(1, 4);
-            return ElementSpawner.GetElementByIndex(nuevoIndice);
+            return ElementSpawner.GetElementByAtomicNumber(nuevoIndice);
         }
         UpdateRange();
-        nuevoIndice = UnityEngine.Random.Range(Math.Max(0, maxAtomicNumber - 2), Math.Min(elementosEnJuego, maxAtomicNumber + 3));
-        return ElementSpawner.GetElementByIndex(nuevoIndice);
+        nuevoIndice = UnityEngine.Random.Range(Math.Max(0, minAtomicNumber - 1), Math.Max(3, maxAtomicNumber - 2));
+        return ElementSpawner.GetElementByAtomicNumber(nuevoIndice);
     }
 }

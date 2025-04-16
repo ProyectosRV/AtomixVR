@@ -3,20 +3,27 @@ using UnityEngine;
 
 public static class ElementSelector
 {
-    // Probabilidades: 7% "-", 13% "+", 80% elemento normal
-    const float minusChance = 0.07f;
-    const float plusChance = 0.13f; // acumulada (0.07f + 0.13f = 0.20f)
+    private static float minusChance = 0f;
+    private static float plusChance = 0.13f; // acumulada (0.07f + 0.13f = 0.20f)
 
     public static string GetRandomElement(bool CanMinus)
     {
         float rand = Random.value;
 
-        if ((rand < minusChance) && CanMinus)
+        if ((rand < minusChance) && CanMinus){
+            minusChance = 0f;
+            plusChance = 0.13f;
             return "-";
-        else if (rand < minusChance + plusChance)
+        }
+        else if (rand < minusChance + plusChance){
+            plusChance = 0.13f;
             return "+";
-        else
-            return ElementRangeTracker.instance.GetRandomElementInRange();
+        }
+        else{
+            minusChance += 0.08f;
+            plusChance += 0.13f;
+            return ElementRangeTracker.GetRandomElementInRange();
+        }
     }
 
     public static bool IsSpecial(string elementName)

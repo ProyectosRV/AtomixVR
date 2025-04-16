@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using TMPro;
+using System.Linq;
 
 public partial class ElementSpawner : MonoBehaviour
 {
@@ -18,6 +19,7 @@ public partial class ElementSpawner : MonoBehaviour
     private int masIniciales = 0;
     private string elementoAnterior = "";
     private bool comparar = false;
+    private static Dictionary<int, string> atomicNumberToElement;
 
     private static Dictionary<string, int> elementTable = new Dictionary<string, int>
     {
@@ -38,6 +40,7 @@ public partial class ElementSpawner : MonoBehaviour
 
     void Start()
     {
+        atomicNumberToElement = elementTable.ToDictionary(kvp => kvp.Value, kvp => kvp.Key);
         diskManager = GameObject.Find("DiskManager").GetComponent<DiskElementManager>();
         instance = this;
         staticElementTable = elementTable;
@@ -70,11 +73,12 @@ public partial class ElementSpawner : MonoBehaviour
         string element;
         do{
             element = ElementSelector.GetRandomElement(false);
-        }while((element == "+" && (masIniciales > 2 || i == 0 || i == initialElements - 1)) ||
+        }while((element == "+" && (masIniciales > 0 || i == 0 || i == initialElements - 1)) ||
                 (comparar && element == elementoAnterior));
         if(comparar) comparar = false;
         if(element == "+"){
             comparar = true;
+            masIniciales++;
         }else{
             elementoAnterior = element;
         }
@@ -91,11 +95,8 @@ public partial class ElementSpawner : MonoBehaviour
 
     public static string GetElementByAtomicNumber(int atomicNumber)
     {
-        foreach (var pair in staticElementTable)
-        {
-            if (pair.Value == atomicNumber)
-                return pair.Key;
-        }
+        if (atomicNumberToElement.TryGetValue(atomicNumber, out var name))
+            return name;
         return "Unknown";
     }
 
@@ -162,17 +163,5 @@ public partial class ElementSpawner : MonoBehaviour
         }
         if (diskManager == null) diskManager = GameObject.Find("DiskManager").GetComponent<DiskElementManager>();
         return diskManager.PosIntermedia(elem1, elem2);
-    }
-
-    public static string GetElementByIndex(int index)
-    {
-        foreach (var kvp in elementTable)
-        {
-            if (kvp.Value == index)
-            {
-                return kvp.Key;
-            }
-        }
-        return null;
     }
 }   
