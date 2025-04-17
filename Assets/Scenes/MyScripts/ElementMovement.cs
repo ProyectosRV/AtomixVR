@@ -11,6 +11,7 @@ public class ElementMovement : MonoBehaviour
     private Plane movementPlane; // Plano para restringir movimiento en Y-Z
     private bool movido = false;
     private bool unavez = true;
+    public bool pickedMinus = false;
     private int posicion;
     private DiskElementManager diskManager;
     private ElementSpawner managerSpawn;
@@ -21,6 +22,8 @@ public class ElementMovement : MonoBehaviour
         managerSpawn = GameObject.Find("GameManager").GetComponent<ElementSpawner>();    
         diskManager = GameObject.Find("DiskManager").GetComponent<DiskElementManager>();
     }
+
+    public void setUnaVez(bool value){unavez = value;}
 
     void Update()
     {
@@ -42,6 +45,8 @@ public class ElementMovement : MonoBehaviour
             if(posicion == -1){
                 Debug.LogError("Posicion no encontrada");
                 return;
+            }else{
+                Debug.Log("Posicion encontrada: " + posicion);
             }
             if (diskManager == null) diskManager = GameObject.Find("DiskManager").GetComponent<DiskElementManager>();
             diskManager.AgregarEsferaAlDisco(gameObject, posicion, false, true);

@@ -14,6 +14,7 @@ public class DiskElementManager : MonoBehaviour
     public Transform spawnArea;
     private bool masEsperar = false;
     private float nuevaEscala = 1.0f;
+    private static bool atomToMinusSelected = false;
     public Transform grabPoint;
 
     private List<GameObject> elementosEnDisco = new List<GameObject>();
@@ -24,22 +25,55 @@ public class DiskElementManager : MonoBehaviour
         else Destroy(gameObject);
     }
 
+    public List<GameObject> GetElementosEnDisco() => elementosEnDisco;
+
     public IEnumerator generarSiguienteEsfera(){
         yield return new WaitForSeconds(1f);
-        Debug.Log("generarSiguienteEsfera");
         while(masEsperar){
-            Debug.Log("webadas");
             yield return new WaitForSeconds(0.25f);
         }
-        Debug.Log("BUCLE JAJA");
         StartCoroutine(esperarYSpawnear());
+    }
+
+    public static void minusChecker(GameObject esferaAtomo){
+        Debug.Log("atomo: " + esferaAtomo.name + " " + atomToMinusSelected);
+        if(atomToMinusSelected){
+            atomToMinusSelected = !atomToMinusSelected;
+            GameObject esferaMenos = null;
+            Element[] todosLosElementos = FindObjectsOfType<Element>();
+            foreach (Element elem in todosLosElementos)
+            {
+                if (elem.elementName == "-")
+                {
+                    Debug.Log("encontrado: " + elem.name);
+                    esferaMenos = elem.gameObject;
+                    break;
+                }
+            }
+            instance.GetElementosEnDisco().Remove(esferaAtomo);
+            instance.StartCoroutine(instance.MoverSuavemente(esferaAtomo.transform, instance.grabPoint.position, 0.5f));
+            instance.ReposicionarEsferas();
+            Destroy(esferaMenos);
+            esferaAtomo.GetComponent<ElementMovement>().esInteractuable = true;
+            esferaAtomo.GetComponent<ElementMovement>().setUnaVez(true);
+            esferaAtomo.GetComponent<ElementMovement>().pickedMinus = true;
+        }
+    }
+
+    public static void changeMinusChecker(){
+        atomToMinusSelected = !atomToMinusSelected;
     }
 
     private IEnumerator esperarYSpawnear(){
         GameObject newSphere = Instantiate(spherePrefab, grabPoint.position, Quaternion.identity, spawnArea);
         string element = ElementSelector.GetRandomElement(true);
         newSphere.GetComponent<Element>().SetElement(element);
-        newSphere.GetComponent<ElementMovement>().esInteractuable = true;
+        if(element == "-"){
+            newSphere.GetComponent<ElementMovement>().esInteractuable = false;
+            changeMinusChecker();
+        }else{
+            newSphere.GetComponent<ElementMovement>().esInteractuable = true;
+        }
         yield return new WaitForSeconds(0.5f);
     }
 
@@ -56,6 +90,7 @@ public class DiskElementManager : MonoBehaviour
     {
         if (!elementosEnDisco.Contains(esfera))
         {
+            esfera.GetComponent<ElementMovement>().esInteractuable = false;
             Debug.Log("Agregando esfera al disco: " + esfera.name);
             elementosEnDisco.Insert(posicion, esfera);
             imprimirLista();

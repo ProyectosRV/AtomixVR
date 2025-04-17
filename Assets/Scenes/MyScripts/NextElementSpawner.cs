@@ -129,11 +129,12 @@ public void PrepareNextElement()
 
     canGrab = true;
     Debug.Log("✔ Elemento generado: " + currentElement);
+    if(currentElement == "-"){
+        em.esInteractuable = false;
+        canGrab = false;
+        DiskElementManager.changeMinusChecker();
+    }
 }
-
-
-
-
 
 public void GrabElement()
 {
@@ -179,10 +180,6 @@ public void GrabElement()
     currentVisual = null;
     canGrab = false;
 }
-
-
-
-
     public void OnElementPlaced()
     {
         PrepareNextElement();
