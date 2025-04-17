@@ -5,10 +5,20 @@ public class Score : MonoBehaviour
 {
     private TextMeshPro textMeshActual;
     private int score = 0;
+    private int scoreToAntimatter = 500;
 
     void Start()
     {
         CrearTexto();
+    }
+
+    void Update()
+    {
+        if (score >= scoreToAntimatter)
+        {
+            scoreToAntimatter = (int)(scoreToAntimatter * 1.5f);
+            AntimatterManager.instance.AddAntimatter();
+        }
     }
 
     private void CrearTexto()

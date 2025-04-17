@@ -8,7 +8,7 @@ public class MouseInputHandler : MonoBehaviour
     {
         Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
         int layerMask = LayerMask.GetMask("Interactuable"); // Solo detecta objetos en la capa "Interactuable"
-
+        int AntimaterLayer = LayerMask.GetMask("Antimater");
         if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, layerMask))
         {
             GameObject clickedObject = hit.collider.gameObject;
@@ -25,6 +25,10 @@ public class MouseInputHandler : MonoBehaviour
                 Debug.Log("🔴 No es interactuable");
                 DiskElementManager.minusChecker( clickedObject );
             }
+        }else if (Physics.Raycast(ray, out RaycastHit hitAntimater, Mathf.Infinity, AntimaterLayer))
+        {
+            AntimatterManager antimatterManager = GameObject.Find("AntimaterButton").GetComponent<AntimatterManager>();
+            antimatterManager.UseAntimatter();
         }
     }else if (Input.GetMouseButtonDown(1)) // Click derecho
     {

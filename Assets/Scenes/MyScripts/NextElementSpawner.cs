@@ -20,8 +20,8 @@ public class NextElementSpawner : MonoBehaviour
 
 void Start()
 {
-    PositionGrabPoint();
-    PositionGrabPointAtCenter();
+    //PositionGrabPoint();
+    //PositionGrabPointAtCenter();
     StartCoroutine(WaitForElementSpawnerReady());
 }
 void PositionGrabPoint()
@@ -134,6 +134,8 @@ public void PrepareNextElement()
         canGrab = false;
         DiskElementManager.changeMinusChecker();
     }
+    DiskElementManager diskManager = GameObject.Find("DiskManager").GetComponent<DiskElementManager>();
+    diskManager.esferaActual = currentVisual;
 }
 
 public void GrabElement()
@@ -165,16 +167,6 @@ public void GrabElement()
         move.enabled = true;
         move.esInteractuable = true;
     }
-
-    // ✅ Añadir retorno al punto de origen si no se coloca bien
-    currentGrabSphere.AddComponent<ReturnToGrabPoint>().Setup(
-        this,
-        grabPoint.position,
-        ringCenter.position,
-        snapRadius,
-        snapThreshold,
-        innerSnapLimit
-    );
 
     Destroy(currentVisual);
     currentVisual = null;

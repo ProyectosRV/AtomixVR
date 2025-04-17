@@ -15,6 +15,7 @@ public class DiskElementManager : MonoBehaviour
     private bool masEsperar = false;
     private float nuevaEscala = 1.0f;
     private static bool atomToMinusSelected = false;
+    public GameObject esferaActual = null;
     public Transform grabPoint;
 
     private List<GameObject> elementosEnDisco = new List<GameObject>();
@@ -77,6 +78,7 @@ public class DiskElementManager : MonoBehaviour
         }else{
             newSphere.GetComponent<ElementMovement>().esInteractuable = true;
         }
+        esferaActual = newSphere;
         yield return new WaitForSeconds(0.5f);
     }
 
@@ -109,15 +111,15 @@ public class DiskElementManager : MonoBehaviour
             imprimirLista();
             ReposicionarEsferas();
             if(!inicial){
-                StartCoroutine(EsperarReaccionar(1f, agregar));
+                StartCoroutine(EsperarReaccionar(1f, agregar, esfera.GetComponent<Element>().elementName == ""));
             }
         }
     }
 
-    private IEnumerator EsperarReaccionar(float segundos, bool generar)
+    private IEnumerator EsperarReaccionar(float segundos, bool generar, bool antimateria)
     {
         yield return new WaitForSeconds(segundos);
-        yield return StartCoroutine(Reaccionar());
+        yield return StartCoroutine(Reaccionar(antimateria));
         Debug.Log("Fin EsperarReaccionar: " + masEsperar);
         if(generar){
             yield return esperarYSpawnear();
@@ -216,7 +218,10 @@ public class DiskElementManager : MonoBehaviour
 
     public int countElements() => elementosEnDisco.Count;
 
-    private IEnumerator Reaccionar(){
+    private IEnumerator Reaccionar(bool antimateria){
+        if(antimateria){
+            yield return ReaccionAntimateria();
+        }
         if(elementosEnDisco.Count < 3) yield break;
         else if(elementosEnDisco.Count == (maxEsferas + 2)){
             //TODO GAME OVER
@@ -243,6 +248,67 @@ public class DiskElementManager : MonoBehaviour
         }
         Debug.Log("Fin Reacciones");
         masEsperar = false;
+    }
+
+    private IEnumerator ReaccionAntimateria(){
+        //Obtener posicion de la antimateria
+        int posAntimateria = -1;
+        for (int i = 0; i < elementosEnDisco.Count; i++){
+            if(elementosEnDisco[i].GetComponent<Element>().elementName == ""){
+                posAntimateria = i;
+                break;
+            }
+        }
+
+        int mitadElementos = elementosEnDisco.Count / 2;
+        Score score = GameObject.Find("ScoreTable").GetComponent<Score>();
+        GameObject vecinoIzq = posAntimateria > 0 ? elementosEnDisco[posAntimateria - 1] : elementosEnDisco[elementosEnDisco.Count - 1];
+        GameObject vecinoDer = posAntimateria < elementosEnDisco.Count - 1 ? elementosEnDisco[posAntimateria + 1] : elementosEnDisco[0];
+        GameObject atomoMedio = elementosEnDisco[posAntimateria];
+        int maxVecino = Mathf.Max(vecinoIzq.GetComponent<Element>().atomicNumber, vecinoDer.GetComponent<Element>().atomicNumber);
+        while(mitadElementos > 0){
+            int elemIzq = vecinoIzq.GetComponent<Element>().atomicNumber;
+            int elemDer = vecinoDer.GetComponent<Element>().atomicNumber;
+            if(elemIzq < 1)elemIzq = 1;
+            if(elemDer < 1)elemDer = 1;
+
+            int maxActual = Mathf.Max(elemIzq, elemDer, maxVecino);
+            if(maxActual == elemIzq) maxVecino = elemIzq;
+            else if(maxActual == elemDer) maxVecino = elemDer;
+
+            int posIzq = posicion(vecinoIzq.GetComponent<Element>());
+            int posDer = posicion(vecinoDer.GetComponent<Element>());
+            List<int> indicesCadena = new List<int> { posIzq, posDer};
+            indicesCadena.Sort((a, b) => b.CompareTo(a));
+            foreach (int i in indicesCadena)
+            {
+                if (i >= 0 && i < elementosEnDisco.Count)
+                    elementosEnDisco.RemoveAt(i);
+            }
+
+            StartCoroutine(MoverSuavemente(vecinoIzq.transform, atomoMedio.transform.position, 0.75f));
+            StartCoroutine(MoverSuavemente(vecinoDer.transform, atomoMedio.transform.position, 0.75f));
+            yield return new WaitForSeconds(0.76f);
+            score.ActualizarPuntaje(elemIzq + elemDer);
+            Destroy(vecinoIzq);
+            Destroy(vecinoDer);
+
+            posAntimateria = elementosEnDisco.IndexOf(atomoMedio);
+            vecinoIzq = posAntimateria > 0 ? elementosEnDisco[posAntimateria - 1] : elementosEnDisco[elementosEnDisco.Count - 1];
+            vecinoDer = posAntimateria < elementosEnDisco.Count - 1 ? elementosEnDisco[posAntimateria + 1] : elementosEnDisco[0];
+            mitadElementos -= 2;
+        }
+        Debug.Log("Antimateria: " + posAntimateria);
+        elementosEnDisco.RemoveAt(posAntimateria);
+        string elementoResultado = ElementSpawner.GetElementByAtomicNumber(maxVecino + 2);
+        GameObject resultado = Instantiate(spherePrefab, atomoMedio.transform.position, Quaternion.identity, spawnArea);
+        resultado.GetComponent<Element>().SetElement(elementoResultado);
+        resultado.GetComponent<ElementMovement>().esInteractuable = false;
+        elementosEnDisco.Insert(posAntimateria, resultado);
+        imprimirLista();
+        Destroy(atomoMedio);
+        yield return new WaitForSeconds(0.5f);
+        ReposicionarEsferas();
     }
 
     private IEnumerator fusionar(GameObject vecinoIzq, GameObject vecinoDer, GameObject atomoMedio)
@@ -383,6 +449,22 @@ public class DiskElementManager : MonoBehaviour
         score.ActualizarPuntaje(puntaje);
         // Llamar a la acción una vez completada la fusión
         onFusionCompletada?.Invoke(newSphere);
+    }
+
+    public void activateAntimatter(){
+        Debug.Log("Activar antimateria");
+        GameObject antimatter = GameObject.Find("AntimaterSphere");
+        Debug.Log(antimatter);
+        Instantiate(antimatter, antimatter.transform.position, Quaternion.identity);
+        StartCoroutine(MoverSuavemente(antimatter.transform, grabPoint.position, 0.5f));
+        Destroy(esferaActual);
+        antimatter.GetComponent<ElementMovement>().enabled = true;
+        antimatter.GetComponent<ElementMovement>().esInteractuable = true;
+        antimatter.GetComponent<Element>().enabled = true;
+        antimatter.GetComponent<Esfera>().enabled = true;
+        antimatter.GetComponent<Element>().SetElement("");
+        antimatter.transform.localScale = new Vector3(nuevaEscala, nuevaEscala, nuevaEscala);
+        esferaActual = antimatter;
     }
 
     private void imprimirLista(){
