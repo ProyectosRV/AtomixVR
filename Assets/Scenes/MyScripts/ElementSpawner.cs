@@ -124,6 +124,8 @@ public partial class ElementSpawner : MonoBehaviour
         Transform hijoConSegundaMenorDistancia = null;
         
         Debug.Log("Cantidad de hijos en SpawnArea: " + spawnArea.transform.childCount);
+
+        if(spawnArea.transform.childCount < 3) return 0;
         
         foreach (Transform child in spawnArea.transform)
         {

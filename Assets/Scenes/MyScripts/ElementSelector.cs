@@ -20,8 +20,8 @@ public static class ElementSelector
             return "+";
         }
         else{
-            minusChance += 0.08f;
-            plusChance += 0.13f;
+            minusChance += 0.065f;
+            plusChance += 0.08f;
             return ElementRangeTracker.GetRandomElementInRange();
         }
     }
