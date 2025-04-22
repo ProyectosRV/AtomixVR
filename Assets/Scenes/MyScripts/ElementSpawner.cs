@@ -105,6 +105,7 @@ public partial class ElementSpawner : MonoBehaviour
     {
         if (elementName == "+") return 0;
         if (elementName == "-") return -1;
+        if (elementName == "") return -2;
         return elementTable.ContainsKey(elementName) ? elementTable[elementName] : 0;
     }
     public static int GetID() => elementCount++;
@@ -124,6 +125,8 @@ public partial class ElementSpawner : MonoBehaviour
         Transform hijoConSegundaMenorDistancia = null;
         
         Debug.Log("Cantidad de hijos en SpawnArea: " + spawnArea.transform.childCount);
+
+        if(spawnArea.transform.childCount < 3) return 0;
         
         foreach (Transform child in spawnArea.transform)
         {

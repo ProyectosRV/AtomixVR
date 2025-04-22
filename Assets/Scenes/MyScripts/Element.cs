@@ -30,6 +30,8 @@ public void SetElement(string name)
             return new Color(0.8f, 0.0f, 0.0f); // Rojo fuerte
         if (element == "-")
             return new Color(0.2f, 0.4f, 0.8f); // Azul más frío
+        if (element == "")
+            return new Color(1f, 1f, 1f); // Blanco
 
         int hash = Mathf.Abs(element.GetHashCode());
 

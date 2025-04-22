@@ -11,11 +11,9 @@ GameObject:
   - component: {fileID: 9038314218939024592}
   - component: {fileID: 4265982951459464527}
   - component: {fileID: 7975227308436759674}
-  - component: {fileID: 4702833556578004044}
   - component: {fileID: 419902337856713977}
   - component: {fileID: 5480423635818734098}
   - component: {fileID: 2634957420053572621}
-  - component: {fileID: 6095741502904657305}
   - component: {fileID: 2851829207752171000}
   - component: {fileID: 2255799262168056593}
   m_Layer: 3
@@ -93,18 +91,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &4702833556578004044
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7835829555627845837}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4c0173b6fa0d1634abe1578208363820, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &419902337856713977
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -121,6 +107,7 @@ MonoBehaviour:
   esInteractuable: 1
   isDragging: 0
   offset: {x: 0, y: 0, z: 0}
+  pickedMinus: 0
 --- !u!114 &5480423635818734098
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -150,18 +137,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   esfera: {fileID: 7835829555627845837}
   distanciaExtra: 0.01
---- !u!114 &6095741502904657305
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7835829555627845837}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: da6ca71b9dcea2a4897a79a60bd1a5bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!54 &2851829207752171000
 Rigidbody:
   m_ObjectHideFlags: 0

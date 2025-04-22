@@ -7,6 +7,7 @@ public class Esfera : MonoBehaviour
     public float distanciaExtra = 0.01f;
 
     private string textoElemento;
+    private TextMesh textMeshActual;
 
     void Start()
     {
@@ -51,11 +52,31 @@ public class Esfera : MonoBehaviour
         textoObjeto.transform.LookAt(Camera.main.transform.position);
         textoObjeto.transform.Rotate(0f, 180f, 0f); // para que no se vea al revés
 
-        TextMesh textMesh = textoObjeto.AddComponent<TextMesh>();
-        textMesh.text = textoElemento;
-        textMesh.characterSize = radio * 0.55f;
-        textMesh.anchor = TextAnchor.MiddleCenter;
-        textMesh.alignment = TextAlignment.Center;
-        textMesh.color = Color.white;
+        textMeshActual = textoObjeto.AddComponent<TextMesh>();
+        textMeshActual.text = textoElemento;
+        textMeshActual.characterSize = radio * 0.55f;
+        textMeshActual.anchor = TextAnchor.MiddleCenter;
+        textMeshActual.alignment = TextAlignment.Center;
+        textMeshActual.color = Color.white;
     }
+
+    public void ActualizarTexto(string nuevoTexto)
+    {
+        textoElemento = nuevoTexto;
+
+        if (textMeshActual == null)
+        {
+            textMeshActual = GetComponentInChildren<TextMesh>();
+        }
+
+        if (textMeshActual != null)
+        {
+            textMeshActual.text = textoElemento;
+        }
+        else
+        {
+            Debug.LogWarning("No se encontró el TextMesh para actualizar.");
+        }
+    }
+
 } 
