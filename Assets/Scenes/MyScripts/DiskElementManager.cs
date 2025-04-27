@@ -17,6 +17,8 @@ public class DiskElementManager : MonoBehaviour
     private static bool atomToMinusSelected = false;
     public GameObject esferaActual = null;
     public Transform grabPoint;
+    public Transform camara;
+    public Transform puntoGameOver;
 
     private List<GameObject> elementosEnDisco = new List<GameObject>();
 
@@ -212,6 +214,8 @@ public class DiskElementManager : MonoBehaviour
                 Destroy(esfera);
             }else{
                 esferaMayor = esfera;
+                elementoMayor = elemento;
+                Destroy(esfera);
             }
             if(elemento.atomicNumber < 1){
                 score.ActualizarPuntaje(1);
@@ -221,7 +225,23 @@ public class DiskElementManager : MonoBehaviour
             esferaActual = esferaMayor;
         }
         yield return new WaitForSeconds(1f);
-        //SceneManager.LoadScene("GameOver");
+        Vector3 posFixed = new Vector3(puntoGameOver.position.x + 4.5f, puntoGameOver.position.y, puntoGameOver.position.z);
+        GameOver gameOverHandler = GameObject.Find("GameOver").GetComponent<GameOver>();
+        gameOverHandler.Actualizar(elementoMayor, score.GetScore());
+        StartCoroutine(MoverCam(camara, posFixed, 3f));
+    }
+
+    private IEnumerator MoverCam(Transform cam, Vector3 pos, float duracion){
+        float tiempo = 0f;
+        while (tiempo < duracion)
+        {
+            tiempo += Time.deltaTime;
+            float t = tiempo / duracion;
+            t = Mathf.SmoothStep(0f, 1f, t);
+            cam.transform.position = Vector3.Lerp(cam.transform.position, pos, t);
+            yield return null;
+        }
+        cam.transform.position = pos;
     }
 
     public void EliminarEsfera(GameObject esfera)

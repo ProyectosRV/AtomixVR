@@ -21,6 +21,8 @@ public class Score : MonoBehaviour
         }
     }
 
+    public int GetScore() => score;
+
     private void CrearTexto()
     {
         GameObject textoObjeto = new GameObject("TextoScore");
