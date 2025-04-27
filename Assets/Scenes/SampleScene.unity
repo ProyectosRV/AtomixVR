@@ -15619,6 +15619,7 @@ GameObject:
   - component: {fileID: 1963361164}
   - component: {fileID: 1963361163}
   - component: {fileID: 1963361162}
+  - component: {fileID: 1963361166}
   m_Layer: 0
   m_Name: MainCamera
   m_TagString: MainCamera
@@ -15744,6 +15745,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
+--- !u!114 &1963361166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1963361161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1178d7d6349506f4b86f79b53bb1addc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rotateSpeed: 50
+  zoomSpeed: 10
+  moveSpeed: 5
 --- !u!1 &1968986675
 GameObject:
   m_ObjectHideFlags: 0
