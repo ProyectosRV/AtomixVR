@@ -146,6 +146,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccee8d926427c8a4c8a8eb01d835f2c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  mouseSpeed: 5
+  esInteractuable: 1
+  isDragging: 0
+  offset: {x: 0, y: 0, z: 0}
+  pickedMinus: 0
 --- !u!114 &5480423635818734098
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -159,8 +164,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   elementName: 
-  textMesh: {fileID: 0}
-  sphereRenderer: {fileID: 0}
+  atomicNumber: 0
+  id: 0
 --- !u!114 &4091097819016825990
 MonoBehaviour:
   m_ObjectHideFlags: 0
