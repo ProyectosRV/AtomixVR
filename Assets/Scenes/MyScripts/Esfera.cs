@@ -79,4 +79,16 @@ public class Esfera : MonoBehaviour
         }
     }
 
+    public void ActualizarEscalaTexto(float escala){
+        if (textMeshActual == null)
+        {
+            textMeshActual = GetComponentInChildren<TextMesh>();
+        }
+
+        if (textMeshActual != null)
+        {
+            textMeshActual.transform.localScale = new Vector3(escala, escala, escala);
+        }
+    }
+
 } 

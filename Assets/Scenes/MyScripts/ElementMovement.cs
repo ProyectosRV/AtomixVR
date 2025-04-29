@@ -31,9 +31,11 @@ public class ElementMovement : MonoBehaviour
         {
             movido = true;
             Vector3 mousePosition = GetMouseWorldPos();
+            float yLimitado = Mathf.Clamp(mousePosition.y + offset.y, 0.6f, 5.4f);
+            float zLimitado = Mathf.Clamp(mousePosition.z + offset.z, -2.25f, 2.75f);
             transform.position = Vector3.Lerp(
                 transform.position,
-                new Vector3(transform.position.x, mousePosition.y + offset.y, mousePosition.z + offset.z),
+                new Vector3(transform.position.x, yLimitado, zLimitado),
                 mouseSpeed * Time.deltaTime
             );
         }else if (movido && !isDragging)

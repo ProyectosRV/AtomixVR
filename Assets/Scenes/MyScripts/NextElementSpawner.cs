@@ -80,20 +80,13 @@ public void PrepareNextElement()
     if (currentVisual != null) Destroy(currentVisual);
 
     currentElement = ElementSelector.GetRandomElement(true);
-
-    // 🔁 CALCULAR la posición de preview justo frente al disco (hacia la cámara)
     Vector3 directionToCamera = (Camera.main.transform.position - ringCenter.position).normalized;
-    directionToCamera.y = 0f; // evitar altura
-    float previewRadius = 2.3f;
-
-    Vector3 offset = directionToCamera * previewRadius;
-    float alturaVisual = 0.3f;
+    directionToCamera.y = 0f;
 
     Renderer r = spherePrefab.GetComponentInChildren<Renderer>();
-    if (r != null) alturaVisual = r.bounds.extents.y;
 
-    Vector3 posicion = ringCenter.position + offset;
-    posicion.y = ringCenter.position.y + alturaVisual;
+    Vector3 posicion = ringCenter.position;
+    posicion.y = ringCenter.position.y;
 
     grabPoint.position = posicion;
     visualPreviewPoint.position = posicion;

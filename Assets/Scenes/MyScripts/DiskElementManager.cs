@@ -17,6 +17,8 @@ public class DiskElementManager : MonoBehaviour
     private static bool atomToMinusSelected = false;
     public GameObject esferaActual = null;
     public Transform grabPoint;
+    public Transform camara;
+    public Transform puntoGameOver;
 
     private List<GameObject> elementosEnDisco = new List<GameObject>();
 
@@ -94,7 +96,7 @@ public class DiskElementManager : MonoBehaviour
 
     public bool PuedeAgregarEsfera(GameObject esfera)
     {
-        if (elementosEnDisco.Count >= maxEsferas && !ElementSelector.IsSpecial(esfera.GetComponent<Element>()?.elementName))
+        if (elementosEnDisco.Count >= (maxEsferas + 1) && !ElementSelector.IsSpecial(esfera.GetComponent<Element>()?.elementName))
         {
             return false;
         }
@@ -121,9 +123,125 @@ public class DiskElementManager : MonoBehaviour
         yield return new WaitForSeconds(segundos);
         yield return StartCoroutine(Reaccionar(antimateria));
         Debug.Log("Fin EsperarReaccionar: " + masEsperar);
-        if(generar){
+        if(generar && elementosEnDisco.Count < (maxEsferas + 1)){
             yield return esperarYSpawnear();
+        }else if(elementosEnDisco.Count == (maxEsferas + 1)){
+            yield return new WaitForSeconds(1f);
+            yield return gameOver();
         }
+    }
+
+    private IEnumerator gameOver(){
+        Score score = GameObject.Find("ScoreTable").transform.GetComponent<Score>();
+        GameObject esferaMayor = null; 
+        Element elementoMayor = null;
+        bool primeraVez = true;
+        while(elementosEnDisco.Count > 2){
+            int posMitad = elementosEnDisco.Count / 2;
+            bool borrarMitad = false;
+            bool borrarMitad2 = false;
+            GameObject esferaMitad;
+            GameObject esferaMitad2;
+            if(posMitad + 1 < elementosEnDisco.Count){
+                esferaMitad = elementosEnDisco[posMitad + 1];
+                elementosEnDisco.RemoveAt(posMitad + 1);
+            }else{
+                esferaMitad = elementosEnDisco[0];
+
+                elementosEnDisco.RemoveAt(0);
+            }
+            esferaMitad2 = elementosEnDisco[posMitad];
+            elementosEnDisco.RemoveAt(posMitad);
+            Element elementoMitad = esferaMitad.GetComponent<Element>();
+            Element elementoMitad2 = esferaMitad2.GetComponent<Element>();
+            StartCoroutine(MoverSuavemente(esferaMitad.transform, puntoCentro.position, 0.3f));
+            StartCoroutine(MoverSuavemente(esferaMitad2.transform, puntoCentro.position, 0.3f));
+            yield return new WaitForSeconds(0.35f);
+            if(primeraVez){
+                primeraVez = false;
+                if(elementoMitad.atomicNumber < elementoMitad2.atomicNumber){
+                    elementoMayor = elementoMitad2;
+                    esferaMayor = esferaMitad2;
+                    borrarMitad = true;
+                }else{
+                    elementoMayor = elementoMitad;
+                    esferaMayor = esferaMitad;
+                    borrarMitad2 = true;
+                }
+            }else{
+                if(elementoMitad.atomicNumber < elementoMitad2.atomicNumber){
+                    if(elementoMayor.atomicNumber < elementoMitad2.atomicNumber){
+                        elementoMayor = elementoMitad2;
+                        esferaMayor = esferaMitad2;
+                    }else{
+                        borrarMitad2 = true;
+                    }
+                    borrarMitad = true;
+                }else{
+                    if(elementoMayor.atomicNumber < elementoMitad.atomicNumber){
+                        elementoMayor = elementoMitad;
+                        esferaMayor = esferaMitad;
+                    }else{
+                        borrarMitad = true;
+                    }
+                    borrarMitad2 = true;
+                }
+            }
+            if(borrarMitad){
+                Destroy(esferaMitad);
+            }
+            if(borrarMitad2){
+                Destroy(esferaMitad2);
+            }
+            int puntaje = 0;
+            if(elementoMitad.atomicNumber < 1 && elementoMitad2.atomicNumber < 1){
+                puntaje = 2;
+            }else if(elementoMitad.atomicNumber < 1){
+                puntaje = 1 + elementoMitad2.atomicNumber;
+            }else if(elementoMitad2.atomicNumber < 1){
+                puntaje = 1 + elementoMitad.atomicNumber;
+            }else{
+                puntaje = elementoMitad.atomicNumber + elementoMitad2.atomicNumber;
+            }
+            score.ActualizarPuntaje(puntaje);
+        }
+        if(elementosEnDisco.Count == 1){
+            GameObject esfera = elementosEnDisco[0];
+            Element elemento = esfera.GetComponent<Element>();
+            elementosEnDisco.RemoveAt(0);
+            yield return StartCoroutine(MoverSuavemente(esfera.transform, puntoCentro.position, 0.3f));
+            if(elemento.atomicNumber < elementoMayor.atomicNumber){
+                Destroy(esfera);
+            }else{
+                esferaMayor = esfera;
+                elementoMayor = elemento;
+                Destroy(esfera);
+            }
+            if(elemento.atomicNumber < 1){
+                score.ActualizarPuntaje(1);
+            }else{
+                score.ActualizarPuntaje(elemento.atomicNumber);
+            }
+            esferaActual = esferaMayor;
+        }
+        yield return new WaitForSeconds(1f);
+        Vector3 posFixed = new Vector3(puntoGameOver.position.x + 4.5f, puntoGameOver.position.y, puntoGameOver.position.z);
+        GameOver gameOverHandler = GameObject.Find("GameOver").GetComponent<GameOver>();
+        gameOverHandler.Actualizar(elementoMayor, score.GetScore());
+        StartCoroutine(MoverCam(camara, posFixed, 3f));
+    }
+
+    private IEnumerator MoverCam(Transform cam, Vector3 pos, float duracion){
+        float tiempo = 0f;
+        while (tiempo < duracion)
+        {
+            tiempo += Time.deltaTime;
+            float t = tiempo / duracion;
+            t = Mathf.SmoothStep(0f, 1f, t);
+            cam.transform.position = Vector3.Lerp(cam.transform.position, pos, t);
+            yield return null;
+        }
+        cam.transform.position = pos;
     }
 
     public void EliminarEsfera(GameObject esfera)
@@ -190,7 +308,6 @@ public class DiskElementManager : MonoBehaviour
             objeto.position = Vector3.Slerp(inicio, destino, t);
             yield return null;
         }
-
         objeto.position = destino;
     }
 
@@ -223,10 +340,6 @@ public class DiskElementManager : MonoBehaviour
             yield return ReaccionAntimateria();
         }
         if(elementosEnDisco.Count < 3) yield break;
-        else if(elementosEnDisco.Count == (maxEsferas + 2)){
-            //TODO GAME OVER
-            yield break;
-        }
         int numeroReacciones = 0;
         for (int i = 0; i < elementosEnDisco.Count; i++){
             if(elementosEnDisco[i].GetComponent<Element>().elementName == "+"){
