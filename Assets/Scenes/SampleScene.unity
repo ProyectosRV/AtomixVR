@@ -8744,6 +8744,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1015133493}
   m_LocalEulerAnglesHint: {x: -359.938, y: -183.245, z: -89.554}
+--- !u!4 &443111083 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9038314218939024592, guid: 2d337108d3abe5a479eacd0305ebc9ba, type: 3}
+  m_PrefabInstance: {fileID: 1376399310}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &450553102
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19664,9 +19669,7 @@ Transform:
   - {fileID: 18866610}
   - {fileID: 1917643617}
   - {fileID: 1123156796}
-  - {fileID: 1047933403}
   - {fileID: 1904231457}
-  - {fileID: 1966646992}
   - {fileID: 1184321015}
   - {fileID: 187208237}
   - {fileID: 1253691557}
@@ -19697,7 +19700,6 @@ Transform:
   - {fileID: 2041166783}
   - {fileID: 865811287}
   - {fileID: 1680692765}
-  - {fileID: 1377803662}
   - {fileID: 886032122}
   - {fileID: 1285777508}
   - {fileID: 1902706076}
@@ -19740,7 +19742,6 @@ Transform:
   - {fileID: 1320434600}
   - {fileID: 2137145707}
   - {fileID: 932155826}
-  - {fileID: 80582519}
   - {fileID: 598887104}
   - {fileID: 830421838}
   - {fileID: 1418522534}
@@ -20157,29 +20158,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &1047933402
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1047933398}
-  m_Mesh: {fileID: 4300000, guid: 60694673404b80d45920d4cb862f845a, type: 3}
---- !u!4 &1047933403
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1047933398}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.0007618224, y: 0.0006868437, z: 0.0026456676, w: -0.999996}
-  m_LocalPosition: {x: 0.1949997, y: -0.61452, z: -0.48075986}
-  m_LocalScale: {x: 0.70829, y: 0.87650883, z: 0.8665929}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1015133493}
-  m_LocalEulerAnglesHint: {x: -360.088, y: -0.078, z: -0.303}
 --- !u!1 &1049996973
 GameObject:
   m_ObjectHideFlags: 0
@@ -28675,6 +28653,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playinRing: {fileID: 1619372482}
   puntoCentro: {fileID: 1968986676}
+  maxEsferas: 10
   spherePrefab: {fileID: 7835829555627845837, guid: 2d337108d3abe5a479eacd0305ebc9ba, type: 3}
   spawnArea: {fileID: 487685040}
   esferaActual: {fileID: 0}
@@ -33574,7 +33553,6 @@ GameObject:
   - component: {fileID: 1688579823}
   - component: {fileID: 1688579826}
   m_Layer: 0
-  m_Name: Cube
   m_Name: GameOver
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33596,8 +33574,8 @@ Transform:
   m_Children:
   - {fileID: 1572211538}
   - {fileID: 70587800}
-  - {fileID: 832964997}
   - {fileID: 1035987531}
+  - {fileID: 443111083}
   m_Father: {fileID: 561182754}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &1688579823
@@ -33686,7 +33664,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5aefaac1181b7040b4802cc6193533e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  esferaHija: {fileID: 832964996}
+  esferaHija: {fileID: 0}
   textoPuntaje: {fileID: 1035987532}
 --- !u!1001 &1706284527
 PrefabInstance:
@@ -42637,3 +42615,8 @@ SceneRoots:
   - {fileID: 1942790540}
   - {fileID: 1908872990}
   - {fileID: 561182754}
+  - {fileID: 233632}
+  - {fileID: 1342584368}
+  - {fileID: 848187180}
+  - {fileID: 1248541608}
+  - {fileID: 1650457508}
