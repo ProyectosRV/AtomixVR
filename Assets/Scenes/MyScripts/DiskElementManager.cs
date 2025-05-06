@@ -470,7 +470,8 @@ public class DiskElementManager : MonoBehaviour
             elementosEnDisco[posDer].GetComponent<Element>().elementName &&
             posIzq != posDer &&
             elementosEnDisco[posIzq].GetComponent<Element>().elementName != "+" &&
-            elementosEnDisco[posIzq].GetComponent<Element>().elementName != "-")
+            elementosEnDisco[posIzq].GetComponent<Element>().elementName != "-" &&
+            elementosEnDisco.Count > 2)
         {
             Debug.Log("Fusionando: " + elementosEnDisco[posIzq].name + " y " + elementosEnDisco[posDer].name);
 
