@@ -8744,6 +8744,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1015133493}
   m_LocalEulerAnglesHint: {x: -359.938, y: -183.245, z: -89.554}
+--- !u!1 &443111082 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7835829555627845837, guid: 2d337108d3abe5a479eacd0305ebc9ba, type: 3}
+  m_PrefabInstance: {fileID: 1376399310}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &443111083 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9038314218939024592, guid: 2d337108d3abe5a479eacd0305ebc9ba, type: 3}
@@ -33664,7 +33669,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5aefaac1181b7040b4802cc6193533e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  esferaHija: {fileID: 0}
+  esferaHija: {fileID: 443111082}
   textoPuntaje: {fileID: 1035987532}
 --- !u!1001 &1706284527
 PrefabInstance:
