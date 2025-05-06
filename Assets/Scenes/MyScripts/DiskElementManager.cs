@@ -21,6 +21,9 @@ public class DiskElementManager : MonoBehaviour
     public Transform puntoGameOver;
 
     private List<GameObject> elementosEnDisco = new List<GameObject>();
+    public AudioClip sonidoDeFusion;
+    public AudioClip sonidoDeAntimateria;
+    public AudioSource fusionAudioSource;
 
     void Awake()
     {
@@ -349,6 +352,15 @@ public class DiskElementManager : MonoBehaviour
                     masEsperar = true;
                     numeroReacciones++;
                     Debug.Log("Fusionando: " + vecinoIzq.name + " y " + vecinoDer.name + " con " + elementosEnDisco[i].GetComponent<Element>().elementName);
+                    if (sonidoDeFusion != null && fusionAudioSource != null)
+                    {
+                        fusionAudioSource.PlayOneShot(sonidoDeFusion);
+                        Debug.LogWarning("Reproduciendo");
+                    }
+                    else
+                    {
+                        Debug.LogWarning("No se ha asignado el sonido de fusión o la fuente de audio.");
+                    }
                     yield return StartCoroutine(fusionar(vecinoIzq, vecinoDer, elementosEnDisco[i]));
                     Debug.Log("Fin fusion");
                     i = 0;
@@ -397,6 +409,16 @@ public class DiskElementManager : MonoBehaviour
             {
                 if (i >= 0 && i < elementosEnDisco.Count)
                     elementosEnDisco.RemoveAt(i);
+            }
+
+            if (sonidoDeFusion != null && fusionAudioSource != null)
+            {
+                fusionAudioSource.PlayOneShot(sonidoDeFusion);
+                Debug.LogWarning("Reproduciendo");
+            }
+            else
+            {
+                Debug.LogWarning("No se ha asignado el sonido de fusión o la fuente de audio.");
             }
 
             StartCoroutine(MoverSuavemente(vecinoIzq.transform, atomoMedio.transform.position, 0.75f));
@@ -474,6 +496,16 @@ public class DiskElementManager : MonoBehaviour
             elementosEnDisco.Count > 2)
         {
             Debug.Log("Fusionando: " + elementosEnDisco[posIzq].name + " y " + elementosEnDisco[posDer].name);
+
+            if (sonidoDeFusion != null && fusionAudioSource != null)
+            {
+                fusionAudioSource.PlayOneShot(sonidoDeFusion);
+                Debug.LogWarning("Reproduciendo");
+            }
+            else
+            {
+                Debug.LogWarning("No se ha asignado el sonido de fusión o la fuente de audio.");
+            }
 
             // Recolectar y ordenar índices a eliminar
             List<int> indicesCadena = new List<int> { posIzq, posDer, posNuevo };
@@ -567,6 +599,15 @@ public class DiskElementManager : MonoBehaviour
 
     public void activateAntimatter(){
         Debug.Log("Activar antimateria");
+        if (sonidoDeAntimateria != null && fusionAudioSource != null)
+        {
+            fusionAudioSource.PlayOneShot(sonidoDeAntimateria);
+            Debug.LogWarning("Reproduciendo");
+        }
+        else
+        {
+            Debug.LogWarning("No se ha asignado el sonido de antimateria o la fuente de audio.");
+        }
         GameObject antimatter = GameObject.Find("AntimaterSphere");
         Debug.Log(antimatter);
         Instantiate(antimatter, antimatter.transform.position, Quaternion.identity);
