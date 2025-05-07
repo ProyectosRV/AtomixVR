@@ -27,7 +27,7 @@ public class ReproducirSonidoAlClic : MonoBehaviour
             { "Lu", 0.2f }, { "Hf", 0.2f }, { "Ta", 0.2f }, { "W", 0.2f }, { "Re", 0.2f }, { "Os", 0.2f }, { "Ir", 0.2f }, { "Pt", 0.2f }, { "Au", 0.2f }, { "Hg", 0.2f },
             { "Tl", 0.2f }, { "Pb", 0.2f }, { "Bi", 0.2f }, { "Po", 0.2f }, { "At", 0.2f }, { "Rn", 0.2f }, { "Fr", 0.2f }, { "Ra", 0.2f }, { "Ac", 0.2f }, { "Th", 0.2f },
             { "Pa", 0.2f }, { "U", 0.2f }, { "Np", 0.2f }, { "Pu", 0.2f }, { "Am", 0.2f }, { "Cm", 0.2f }, { "Bk", 0.2f }, { "Cf", 0.2f }, { "Es", 0.2f }, { "Fm", 0.2f },
-            { "Md", 0.2f }, { "No", 0.2f }, { "Lr", 0.2f }, { "+", -1f }, { "-", -1f }
+            { "Md", 0.2f }, { "No", 0.2f }, { "Lr", 0.2f }, { "+", 0.35f }, { "-", 0.3f }
             // Añade aquí más sufijos y sus valores de pitch
         };
 

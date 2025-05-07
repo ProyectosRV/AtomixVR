@@ -23,7 +23,12 @@ public class DiskElementManager : MonoBehaviour
     private List<GameObject> elementosEnDisco = new List<GameObject>();
     public AudioClip sonidoDeFusion;
     public AudioClip sonidoDeAntimateria;
+    public AudioClip sonidoDeDestuccion;
+    public AudioClip sonidoDeFinal;
     public AudioSource fusionAudioSource;
+    public AudioSource AMB1AudioSource;
+    public AudioSource AMB2AudioSource;
+    public AudioSource FINALAudioSource;
 
     void Awake()
     {
@@ -159,7 +164,20 @@ public class DiskElementManager : MonoBehaviour
             Element elementoMitad2 = esferaMitad2.GetComponent<Element>();
             StartCoroutine(MoverSuavemente(esferaMitad.transform, puntoCentro.position, 0.3f));
             StartCoroutine(MoverSuavemente(esferaMitad2.transform, puntoCentro.position, 0.3f));
-            yield return new WaitForSeconds(0.35f);
+            yield return new WaitForSeconds(0.1f);
+
+            if (sonidoDeFusion!= null && fusionAudioSource != null)
+            {
+                fusionAudioSource.PlayOneShot(sonidoDeFusion);
+                Debug.LogWarning("Reproduciendo");
+            }
+            else
+            {
+                Debug.LogWarning("No se ha asignado el sonido de antimateria o la fuente de audio.");
+            }
+
+            yield return new WaitForSeconds(0.25f);
+
             if(primeraVez){
                 primeraVez = false;
                 if(elementoMitad.atomicNumber < elementoMitad2.atomicNumber){
@@ -208,6 +226,15 @@ public class DiskElementManager : MonoBehaviour
             }
             score.ActualizarPuntaje(puntaje);
         }
+        if (sonidoDeFinal!= null && fusionAudioSource != null)
+        {
+            fusionAudioSource.PlayOneShot(sonidoDeFinal);
+            Debug.LogWarning("Reproduciendo");
+        }
+        else
+        {
+            Debug.LogWarning("No se ha asignado el sonido de antimateria o la fuente de audio.");
+        }
         if(elementosEnDisco.Count == 1){
             GameObject esfera = elementosEnDisco[0];
             Element elemento = esfera.GetComponent<Element>();
@@ -228,6 +255,24 @@ public class DiskElementManager : MonoBehaviour
             esferaActual = esferaMayor;
         }
         yield return new WaitForSeconds(1f);
+
+        // Apagar las dos fuentes de audio
+        if (AMB1AudioSource.isPlaying)
+        {
+            AMB1AudioSource.Stop();
+        }
+
+        if (AMB2AudioSource.isPlaying)
+        {
+            AMB2AudioSource.Stop();
+        }
+
+        // Encender la nueva fuente de audio
+        if (!FINALAudioSource.isPlaying)
+        {
+            FINALAudioSource.Play();
+        }
+
         Vector3 posFixed = new Vector3(puntoGameOver.position.x + 4.5f, puntoGameOver.position.y, puntoGameOver.position.z);
         GameOver gameOverHandler = GameObject.Find("GameOver").GetComponent<GameOver>();
         gameOverHandler.Actualizar(elementoMayor, score.GetScore());
@@ -587,7 +632,19 @@ public class DiskElementManager : MonoBehaviour
         yield return new WaitForSeconds(0.75f);
         Destroy(atomoMedio);
         
-        yield return new WaitForSeconds(0.525f);
+        yield return new WaitForSeconds(0.125f);
+
+        if (sonidoDeDestuccion != null && fusionAudioSource != null)
+        {
+            fusionAudioSource.PlayOneShot(sonidoDeDestuccion);
+            Debug.LogWarning("Reproduciendo");
+        }
+        else
+        {
+            Debug.LogWarning("No se ha asignado el sonido de antimateria o la fuente de audio.");
+        }
+
+        yield return new WaitForSeconds(0.4f);
         newSphere.SetActive(true);
         
         Destroy(atomoIzq);
