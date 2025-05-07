@@ -13,7 +13,11 @@ public class MouseInputHandler : MonoBehaviour
         {
             GameObject clickedObject = hit.collider.gameObject;
             Debug.Log("🟢 Click sobre: " + clickedObject.name);
-
+            Element element = clickedObject.GetComponent<Element>();
+            if (element != null)
+            {
+                TablaAtomos.instance.CambiarTexturaSegunElemento(element.atomicNumber);
+            }
             ElementMovement em = clickedObject.GetComponent<ElementMovement>();
             if (em != null && em.esInteractuable)
             {
