@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 using UnityEngine;
 using System.Collections;
 using System;
@@ -277,6 +278,13 @@ public class DiskElementManager : MonoBehaviour
         GameOver gameOverHandler = GameObject.Find("GameOver").GetComponent<GameOver>();
         gameOverHandler.Actualizar(elementoMayor, score.GetScore());
         StartCoroutine(MoverCam(camara, posFixed, 3f));
+        StartCoroutine(EsperarYMandarAEscena());
+    }
+
+    private IEnumerator EsperarYMandarAEscena()
+    {
+        yield return new WaitForSeconds(15f);
+        SceneManager.LoadScene("GameOver");
     }
 
     private IEnumerator MoverCam(Transform cam, Vector3 pos, float duracion){
