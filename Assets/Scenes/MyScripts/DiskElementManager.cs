@@ -145,141 +145,139 @@ public class DiskElementManager : MonoBehaviour
         GameObject esferaMayor = null; 
         Element elementoMayor = null;
         bool primeraVez = true;
-        while(elementosEnDisco.Count > 2){
+
+        while(elementosEnDisco.Count > 1){
             int posMitad = elementosEnDisco.Count / 2;
             bool borrarMitad = false;
             bool borrarMitad2 = false;
+            bool borrarMayor = false;
+
             GameObject esferaMitad;
             GameObject esferaMitad2;
+
+            // Obtener esferas
             if(posMitad + 1 < elementosEnDisco.Count){
                 esferaMitad = elementosEnDisco[posMitad + 1];
                 elementosEnDisco.RemoveAt(posMitad + 1);
-            }else{
+            } else {
                 esferaMitad = elementosEnDisco[0];
-
                 elementosEnDisco.RemoveAt(0);
             }
             esferaMitad2 = elementosEnDisco[posMitad];
             elementosEnDisco.RemoveAt(posMitad);
+
             Element elementoMitad = esferaMitad.GetComponent<Element>();
             Element elementoMitad2 = esferaMitad2.GetComponent<Element>();
+
             StartCoroutine(MoverSuavemente(esferaMitad.transform, puntoCentro.position, 0.3f));
             StartCoroutine(MoverSuavemente(esferaMitad2.transform, puntoCentro.position, 0.3f));
             yield return new WaitForSeconds(0.1f);
 
-            if (sonidoDeFusion!= null && fusionAudioSource != null)
-            {
+            if (sonidoDeFusion != null && fusionAudioSource != null) {
                 fusionAudioSource.PlayOneShot(sonidoDeFusion);
-                Debug.LogWarning("Reproduciendo");
-            }
-            else
-            {
-                Debug.LogWarning("No se ha asignado el sonido de antimateria o la fuente de audio.");
             }
 
             yield return new WaitForSeconds(0.25f);
 
-            if(primeraVez){
+            GameObject esferaAntiguaMayor = esferaMayor; // Guarda la anterior por si debe destruirse
+            if (primeraVez) {
                 primeraVez = false;
-                if(elementoMitad.atomicNumber < elementoMitad2.atomicNumber){
+                if (elementoMitad.atomicNumber < elementoMitad2.atomicNumber) {
                     elementoMayor = elementoMitad2;
                     esferaMayor = esferaMitad2;
-                    borrarMitad = true;
-                }else{
+                    Destroy(esferaMitad);  // Menor se destruye
+                } else {
                     elementoMayor = elementoMitad;
                     esferaMayor = esferaMitad;
-                    borrarMitad2 = true;
+                    Destroy(esferaMitad2);
                 }
-            }else{
-                if(elementoMitad.atomicNumber < elementoMitad2.atomicNumber){
-                    if(elementoMayor.atomicNumber < elementoMitad2.atomicNumber){
-                        elementoMayor = elementoMitad2;
+            } else {
+                // Comparar cuál es la nueva mayor
+                if (elementoMitad.atomicNumber < elementoMitad2.atomicNumber) {
+                    if (elementoMayor.atomicNumber < elementoMitad2.atomicNumber) {
                         esferaMayor = esferaMitad2;
-                    }else{
-                        borrarMitad2 = true;
+                        elementoMayor = elementoMitad2;
+                        Destroy(esferaMitad); // Menor
+                        Destroy(esferaAntiguaMayor); // Reemplazo, borro anterior
+                    } else {
+                        Destroy(esferaMitad);
+                        Destroy(esferaMitad2);
                     }
-                    borrarMitad = true;
-                }else{
-                    if(elementoMayor.atomicNumber < elementoMitad.atomicNumber){
-                        elementoMayor = elementoMitad;
+                } else {
+                    if (elementoMayor.atomicNumber < elementoMitad.atomicNumber) {
                         esferaMayor = esferaMitad;
-                    }else{
-                        borrarMitad = true;
+                        elementoMayor = elementoMitad;
+                        Destroy(esferaMitad2); // Menor
+                        Destroy(esferaAntiguaMayor); // Reemplazo, borro anterior
+                    } else {
+                        Destroy(esferaMitad);
+                        Destroy(esferaMitad2);
                     }
-                    borrarMitad2 = true;
                 }
             }
-            if(borrarMitad){
-                Destroy(esferaMitad);
-            }
-            if(borrarMitad2){
-                Destroy(esferaMitad2);
-            }
+
+            // Puntaje
             int puntaje = 0;
             if(elementoMitad.atomicNumber < 1 && elementoMitad2.atomicNumber < 1){
                 puntaje = 2;
-            }else if(elementoMitad.atomicNumber < 1){
+            } else if(elementoMitad.atomicNumber < 1){
                 puntaje = 1 + elementoMitad2.atomicNumber;
-            }else if(elementoMitad2.atomicNumber < 1){
+            } else if(elementoMitad2.atomicNumber < 1){
                 puntaje = 1 + elementoMitad.atomicNumber;
-            }else{
+            } else {
                 puntaje = elementoMitad.atomicNumber + elementoMitad2.atomicNumber;
             }
             score.ActualizarPuntaje(puntaje);
         }
-        if (sonidoDeFinal!= null && fusionAudioSource != null)
-        {
+
+        if (sonidoDeFinal != null && fusionAudioSource != null) {
             fusionAudioSource.PlayOneShot(sonidoDeFinal);
-            Debug.LogWarning("Reproduciendo");
         }
-        else
-        {
-            Debug.LogWarning("No se ha asignado el sonido de antimateria o la fuente de audio.");
-        }
+
+        // Si queda una sola esfera
         if(elementosEnDisco.Count == 1){
             GameObject esfera = elementosEnDisco[0];
             Element elemento = esfera.GetComponent<Element>();
             elementosEnDisco.RemoveAt(0);
+
             yield return StartCoroutine(MoverSuavemente(esfera.transform, puntoCentro.position, 0.3f));
-            if(elemento.atomicNumber < elementoMayor.atomicNumber){
+
+            if (elemento.atomicNumber < elementoMayor.atomicNumber) {
                 Destroy(esfera);
-            }else{
+            } else {
+                if (esferaMayor != null && esferaMayor != esfera) {
+                    Destroy(esferaMayor);
+                }
                 esferaMayor = esfera;
                 elementoMayor = elemento;
-                Destroy(esfera);
             }
+
             if(elemento.atomicNumber < 1){
                 score.ActualizarPuntaje(1);
-            }else{
+            } else {
                 score.ActualizarPuntaje(elemento.atomicNumber);
             }
+
             esferaActual = esferaMayor;
         }
+
         yield return new WaitForSeconds(1f);
 
-        // Apagar las dos fuentes de audio
-        if (AMB1AudioSource.isPlaying)
-        {
-            AMB1AudioSource.Stop();
-        }
+        // Apagar audio ambiente
+        if (AMB1AudioSource.isPlaying) AMB1AudioSource.Stop();
+        if (AMB2AudioSource.isPlaying) AMB2AudioSource.Stop();
 
-        if (AMB2AudioSource.isPlaying)
-        {
-            AMB2AudioSource.Stop();
-        }
+        // Encender audio final
+        if (!FINALAudioSource.isPlaying) FINALAudioSource.Play();
 
-        // Encender la nueva fuente de audio
-        if (!FINALAudioSource.isPlaying)
-        {
-            FINALAudioSource.Play();
-        }
-
+        // Game Over UI
         Vector3 posFixed = new Vector3(puntoGameOver.position.x + 4.5f, puntoGameOver.position.y, puntoGameOver.position.z);
         GameOver gameOverHandler = GameObject.Find("GameOver").GetComponent<GameOver>();
         gameOverHandler.Actualizar(elementoMayor, score.GetScore());
         StartCoroutine(MoverCam(camara, posFixed, 3f));
         StartCoroutine(EsperarYMandarAEscena());
     }
+
 
     private IEnumerator EsperarYMandarAEscena()
     {

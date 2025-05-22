@@ -88978,8 +88978,8 @@ MonoBehaviour:
   sonidoDeDestuccion: {fileID: 8300000, guid: a4f0577fd7a6eff44ae381ef6121a313, type: 3}
   sonidoDeFinal: {fileID: 8300000, guid: 4244a6e66166b72d3ad8bade2a890ec0, type: 3}
   fusionAudioSource: {fileID: 1951719009}
-  AMB1AudioSource: {fileID: 0}
-  AMB2AudioSource: {fileID: 0}
+  AMB1AudioSource: {fileID: 519480928}
+  AMB2AudioSource: {fileID: 508391840}
   FINALAudioSource: {fileID: 0}
 --- !u!4 &1857672896
 Transform:
