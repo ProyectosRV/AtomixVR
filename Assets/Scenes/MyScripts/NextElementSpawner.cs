@@ -85,7 +85,7 @@ public void PrepareNextElement()
 
     Renderer r = spherePrefab.GetComponentInChildren<Renderer>();
 
-    Vector3 posicion = ringCenter.position + new Vector3(1.2f, 0f, 0f);
+    Vector3 posicion = ringCenter.position;
 ;
     posicion.y = ringCenter.position.y;
 

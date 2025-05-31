@@ -10,11 +10,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2255799262168056593, guid: 2d337108d3abe5a479eacd0305ebc9ba, type: 3}
       propertyPath: m_IsTrigger
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2851829207752171000, guid: 2d337108d3abe5a479eacd0305ebc9ba, type: 3}
       propertyPath: m_IsKinematic
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7835829555627845837, guid: 2d337108d3abe5a479eacd0305ebc9ba, type: 3}
       propertyPath: m_Name
