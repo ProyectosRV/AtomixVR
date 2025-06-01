@@ -1,5 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Oculus.Interaction;
+using Oculus.Interaction.HandGrab;
 using TMPro;
 using System.Linq;
 
@@ -84,7 +86,15 @@ public partial class ElementSpawner : MonoBehaviour
         }
         GameObject newSphere = Instantiate(spherePrefab, position, Quaternion.identity, spawnArea);
         newSphere.GetComponent<Element>().SetElement(element);
-        if(inicial) newSphere.GetComponent<ElementMovement>().esInteractuable = false;
+        //Experimento T
+        // Desactivar interacción VR en esferas del disco
+        var grab = newSphere.GetComponent<HandGrabInteractable>();
+        if (grab != null) grab.enabled = false;
+
+        var events = newSphere.GetComponent<InteractableUnityEventWrapper>();
+        if (events != null) events.enabled = false;
+
+        if (inicial) newSphere.GetComponent<ElementMovement>().esInteractuable = false;
         if(newSphere == null) Debug.Log("Somos null");
         if(diskManager == null) diskManager = GameObject.Find("DiskManager").GetComponent<DiskElementManager>();;
         diskManager.AgregarEsferaAlDisco(newSphere, i, true, false);

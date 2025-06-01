@@ -113,7 +113,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2255799262168056593, guid: 2d337108d3abe5a479eacd0305ebc9ba, type: 3}
       propertyPath: m_IsTrigger
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2851829207752171000, guid: 2d337108d3abe5a479eacd0305ebc9ba, type: 3}
       propertyPath: m_IsKinematic
@@ -191,7 +191,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 179383280039085819}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1464721f2283eb14e94a33e812b47be4, type: 3}
   m_Name: 

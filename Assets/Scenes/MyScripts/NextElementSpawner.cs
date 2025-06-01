@@ -1,4 +1,6 @@
 using UnityEngine;
+using Oculus.Interaction;
+using Oculus.Interaction.HandGrab;
 using System.Collections.Generic;
 
 public class NextElementSpawner : MonoBehaviour
@@ -93,6 +95,12 @@ public void PrepareNextElement()
     visualPreviewPoint.position = posicion;
 
     currentVisual = Instantiate(spherePrefab, posicion, Quaternion.identity, spawnArea);
+    // Activar interacción VR en la esfera central
+        var grab = currentVisual.GetComponent<HandGrabInteractable>();
+        if (grab != null) grab.enabled = true;
+
+        var events = currentVisual.GetComponent<InteractableUnityEventWrapper>();
+        if (events != null) events.enabled = true;
 
     Element e = currentVisual.GetComponent<Element>();
     if (e != null)

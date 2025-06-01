@@ -1,4 +1,4 @@
-using UnityEngine;
+/*using UnityEngine;
 using UnityEngine.XR;
  
 public class CustomRayInteractorGenerator : MonoBehaviour
@@ -26,4 +26,4 @@ public class CustomRayInteractorGenerator : MonoBehaviour
         custom.inputSource = hand;
         custom.lineRenderer = lr;
     }
-}
+}*/
