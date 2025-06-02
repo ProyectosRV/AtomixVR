@@ -85,7 +85,8 @@ public void PrepareNextElement()
 
     Renderer r = spherePrefab.GetComponentInChildren<Renderer>();
 
-    Vector3 posicion = ringCenter.position;
+    Vector3 posicion = ringCenter.position + new Vector3(0f, 0f, 0f);
+;
     posicion.y = ringCenter.position.y;
 
     grabPoint.position = posicion;
@@ -114,18 +115,32 @@ public void PrepareNextElement()
     if (col != null) col.enabled = true;
 
     ElementMovement em = currentVisual.GetComponent<ElementMovement>();
+    ElementMovementOculus emOculus = currentVisual.GetComponent<ElementMovementOculus>();
     if (em != null)
     {
         em.enabled = true;
         em.esInteractuable = true;
     }
 
+    if(emOculus != null)
+    {
+        emOculus.enabled = true;
+        emOculus.esInteractuable = true;
+    }
+
     canGrab = true;
     Debug.Log("✔ Elemento generado: " + currentElement);
     if(currentElement == "-"){
         em.esInteractuable = false;
+        emOculus.esInteractuable = false;
+        Esfera esferaScript = currentVisual.GetComponent<Esfera>();
+        esferaScript.DisableRayGrabChildren();
         canGrab = false;
         DiskElementManager.changeMinusChecker();
+    }
+    if(!em.esInteractuable){
+        Esfera esferaScript = currentVisual.GetComponent<Esfera>();
+        esferaScript.DisableRayGrabChildren();
     }
     DiskElementManager diskManager = GameObject.Find("DiskManager").GetComponent<DiskElementManager>();
     diskManager.esferaActual = currentVisual;
