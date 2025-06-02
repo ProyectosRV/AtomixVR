@@ -30,9 +30,11 @@ public class ElementMovementOculus : MonoBehaviour
     {
         if (unavez && isDragging)
         {
+            Debug.Log("Me movieron rico");
             movido = true;
         }else if (movido && !isDragging)
         {
+            Debug.Log("Me soltaron rico");
             unavez = false;
             isDragging = false;
             movido = false;
@@ -53,6 +55,7 @@ public class ElementMovementOculus : MonoBehaviour
         Debug.Log("Entra a Interact");
         if (esInteractuable)
         {
+            Debug.Log("Me corrooooooooooooooo");
             isDragging = true;
         }
     }

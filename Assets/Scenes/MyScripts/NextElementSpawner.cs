@@ -115,16 +115,26 @@ public void PrepareNextElement()
     if (col != null) col.enabled = true;
 
     ElementMovement em = currentVisual.GetComponent<ElementMovement>();
+    ElementMovementOculus emOculus = currentVisual.GetComponent<ElementMovementOculus>();
     if (em != null)
     {
         em.enabled = true;
         em.esInteractuable = true;
     }
 
+    if(emOculus != null)
+    {
+        emOculus.enabled = true;
+        emOculus.esInteractuable = true;
+    }
+
     canGrab = true;
     Debug.Log("✔ Elemento generado: " + currentElement);
     if(currentElement == "-"){
         em.esInteractuable = false;
+        emOculus.esInteractuable = false;
+        Esfera esferaScript = currentVisual.GetComponent<Esfera>();
+        esferaScript.DisableRayGrabChildren();
         canGrab = false;
         DiskElementManager.changeMinusChecker();
     }

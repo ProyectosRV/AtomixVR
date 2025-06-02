@@ -95,12 +95,20 @@ public class Esfera : MonoBehaviour
 
     public void DisableRayGrabChildren()
     {
-        Debug.Log("Entra a desactivar");
         foreach (Transform child in this.transform)
         {
-            child.gameObject.SetActive(false);
-
+            if (child.name == "ISDK_RayGrabInteraction")
+            {
+                child.gameObject.SetActive(false);
+            }
         }
+    }
 
+    public void EnableRayGrabChildren()
+    {
+        foreach (Transform child in this.transform)
+        {
+            child.gameObject.SetActive(true);
+        }
     }
 }

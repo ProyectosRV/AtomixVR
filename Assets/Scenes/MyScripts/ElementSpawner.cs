@@ -88,11 +88,17 @@ public partial class ElementSpawner : MonoBehaviour
         }
         GameObject newSphere = Instantiate(spherePrefab, position, Quaternion.identity, spawnArea);
         newSphere.GetComponent<Element>().SetElement(element);
-        if (inicial) newSphere.GetComponent<ElementMovement>().esInteractuable = false;
+        if (inicial){
+            newSphere.GetComponent<ElementMovement>().esInteractuable = false;
+            newSphere.GetComponent<ElementMovementOculus>().esInteractuable = false;
+            Esfera esferaScript = newSphere.GetComponent<Esfera>();
+            esferaScript.DisableRayGrabChildren();
+        }
         if (newSphere == null) Debug.Log("Somos null");
         if (diskManager == null) diskManager = GameObject.Find("DiskManager").GetComponent<DiskElementManager>(); 
         diskManager.AgregarEsferaAlDisco(newSphere, i, true, false);
-        if (!newSphere.GetComponent<ElementMovement>().esInteractuable)
+        if (!newSphere.GetComponent<ElementMovement>().esInteractuable || 
+            !newSphere.GetComponent<ElementMovementOculus>().esInteractuable)
         {
             Esfera esferaScript = newSphere.GetComponent<Esfera>();
             esferaScript.DisableRayGrabChildren();

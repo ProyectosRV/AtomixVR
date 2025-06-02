@@ -69,6 +69,11 @@ public class DiskElementManager : MonoBehaviour
             esferaAtomo.GetComponent<ElementMovement>().esInteractuable = true;
             esferaAtomo.GetComponent<ElementMovement>().setUnaVez(true);
             esferaAtomo.GetComponent<ElementMovement>().pickedMinus = true;
+            esferaAtomo.GetComponent<ElementMovementOculus>().esInteractuable = true;
+            esferaAtomo.GetComponent<ElementMovementOculus>().setUnaVez(true);
+            esferaAtomo.GetComponent<ElementMovementOculus>().pickedMinus = true;
+            Esfera esferaScript = esferaAtomo.GetComponent<Esfera>();
+            if (esferaScript != null) esferaScript.EnableRayGrabChildren();
         }
     }
 
@@ -77,7 +82,7 @@ public class DiskElementManager : MonoBehaviour
     }
 
     private IEnumerator esperarYSpawnear(){
-        Vector3 posEsfera = grabPoint.position + new Vector3(-1f, 0f, 0f);
+        Vector3 posEsfera = grabPoint.position + new Vector3(1f, 0f, 0f);
         GameObject newSphere = Instantiate(spherePrefab, posEsfera, Quaternion.identity, spawnArea);
         string element = ElementSelector.GetRandomElement(true);
         while(element == "+" && contarMas() > 3){
@@ -86,11 +91,15 @@ public class DiskElementManager : MonoBehaviour
         newSphere.GetComponent<Element>().SetElement(element);
         if(element == "-"){
             newSphere.GetComponent<ElementMovement>().esInteractuable = false;
+            newSphere.GetComponent<ElementMovementOculus>().esInteractuable = false;
+            Esfera esferaScript = newSphere.GetComponent<Esfera>();
+            if (esferaScript != null) esferaScript.DisableRayGrabChildren();
             changeMinusChecker();
         }else{
             newSphere.GetComponent<ElementMovement>().esInteractuable = true;
+            newSphere.GetComponent<ElementMovementOculus>().esInteractuable = true;
         }
-        if (!newSphere.GetComponent<ElementMovement>().esInteractuable)
+        if (!newSphere.GetComponent<ElementMovement>().esInteractuable || !newSphere.GetComponent<ElementMovementOculus>().esInteractuable)
         {
             Esfera esferaScript = newSphere.GetComponent<Esfera>();
             esferaScript.DisableRayGrabChildren();
@@ -123,6 +132,9 @@ public class DiskElementManager : MonoBehaviour
         if (!elementosEnDisco.Contains(esfera))
         {
             esfera.GetComponent<ElementMovement>().esInteractuable = false;
+            esfera.GetComponent<ElementMovementOculus>().esInteractuable = false;
+            Esfera esferaScript = esfera.GetComponent<Esfera>();
+            if (esferaScript != null) esferaScript.DisableRayGrabChildren();
             Debug.Log("Agregando esfera al disco: " + esfera.name);
             elementosEnDisco.Insert(posicion, esfera);
             imprimirLista();
@@ -266,6 +278,11 @@ public class DiskElementManager : MonoBehaviour
 
             esferaActual = esferaMayor;
         }
+
+        esferaMayor.GetComponent<ElementMovement>().esInteractuable = false;
+        esferaMayor.GetComponent<ElementMovementOculus>().esInteractuable = false;
+        Esfera esferaScript = esferaMayor.GetComponent<Esfera>();
+        if (esferaScript != null) esferaScript.DisableRayGrabChildren();
 
         yield return new WaitForSeconds(1f);
 
@@ -496,6 +513,9 @@ public class DiskElementManager : MonoBehaviour
         GameObject resultado = Instantiate(spherePrefab, atomoMedio.transform.position, Quaternion.identity, spawnArea);
         resultado.GetComponent<Element>().SetElement(elementoResultado);
         resultado.GetComponent<ElementMovement>().esInteractuable = false;
+        resultado.GetComponent<ElementMovementOculus>().esInteractuable = false;
+        Esfera esferaScript = resultado.GetComponent<Esfera>();
+        if (esferaScript != null) esferaScript.DisableRayGrabChildren();
         elementosEnDisco.Insert(posAntimateria, resultado);
         imprimirLista();
         Destroy(atomoMedio);
@@ -623,6 +643,9 @@ public class DiskElementManager : MonoBehaviour
         }
         newSphere.GetComponent<Element>().SetElement(newElement);
         newSphere.GetComponent<ElementMovement>().esInteractuable = false;
+        newSphere.GetComponent<ElementMovementOculus>().esInteractuable = false;
+        Esfera esferaScript = newSphere.GetComponent<Esfera>();
+        if (esferaScript != null) esferaScript.DisableRayGrabChildren();
         newSphere.transform.localScale = new Vector3(nuevaEscala, nuevaEscala, nuevaEscala);
 
         // Asegúrate de que el índice sea válido antes de insertar
@@ -680,15 +703,21 @@ public class DiskElementManager : MonoBehaviour
         GameObject antimatter = GameObject.Find("AntimaterSphere");
         Debug.Log(antimatter);
         Instantiate(antimatter, antimatter.transform.position, Quaternion.identity);
-        StartCoroutine(MoverSuavemente(antimatter.transform, grabPoint.position, 0.5f));
+        Vector3 posAntimateria = grabPoint.position + new Vector3(1f, 0f, 0f);
+        StartCoroutine(MoverSuavemente(antimatter.transform, posAntimateria, 0.5f));
         Destroy(esferaActual);
         antimatter.GetComponent<ElementMovement>().enabled = true;
         antimatter.GetComponent<ElementMovement>().esInteractuable = true;
+        antimatter.GetComponent<ElementMovementOculus>().enabled = true;
+        antimatter.GetComponent<ElementMovementOculus>().esInteractuable = true;
         antimatter.GetComponent<Element>().enabled = true;
         antimatter.GetComponent<Esfera>().enabled = true;
+        Esfera esferaScript = antimatter.GetComponent<Esfera>();
+        if (esferaScript != null) esferaScript.EnableRayGrabChildren();
         antimatter.GetComponent<Element>().SetElement("");
         antimatter.transform.localScale = new Vector3(nuevaEscala, nuevaEscala, nuevaEscala);
         esferaActual = antimatter;
+        antimatter.layer = LayerMask.NameToLayer("Interactuable");
     }
 
     private void imprimirLista(){
