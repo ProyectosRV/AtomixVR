@@ -1,4 +1,4 @@
-using UnityEngine;
+/*using UnityEngine;
 using Oculus.Interaction;
 using Oculus.Interaction.HandGrab;
 using Oculus.Interaction.Surfaces;
@@ -62,4 +62,4 @@ public class SphereInteract : MonoBehaviour
         var snapInteractor = snapZone.AddComponent<SnapInteractor>();
         snapInteractor.Surface = snapSurface;
     }
-}
+}*/

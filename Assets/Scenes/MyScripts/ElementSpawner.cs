@@ -1,7 +1,5 @@
 using UnityEngine;
 using System.Collections.Generic;
-using Oculus.Interaction;
-using Oculus.Interaction.HandGrab;
 using TMPro;
 using System.Linq;
 
@@ -73,31 +71,32 @@ public partial class ElementSpawner : MonoBehaviour
     void SpawnElementAtPosition(Vector3 position, int i, bool inicial = false)
     {
         string element;
-        do{
+        do
+        {
             element = ElementSelector.GetRandomElement(false);
-        }while((element == "+" && (masIniciales > 0 || i == 0 || i == initialElements - 1)) ||
+        } while ((element == "+" && (masIniciales > 0 || i == 0 || i == initialElements - 1)) ||
                 (comparar && element == elementoAnterior));
-        if(comparar) comparar = false;
-        if(element == "+"){
+        if (comparar) comparar = false;
+        if (element == "+")
+        {
             comparar = true;
             masIniciales++;
-        }else{
+        }
+        else
+        {
             elementoAnterior = element;
         }
         GameObject newSphere = Instantiate(spherePrefab, position, Quaternion.identity, spawnArea);
         newSphere.GetComponent<Element>().SetElement(element);
-        //Experimento T
-        // Desactivar interacción VR en esferas del disco
-        var grab = newSphere.GetComponent<HandGrabInteractable>();
-        if (grab != null) grab.enabled = false;
-
-        var events = newSphere.GetComponent<InteractableUnityEventWrapper>();
-        if (events != null) events.enabled = false;
-
         if (inicial) newSphere.GetComponent<ElementMovement>().esInteractuable = false;
-        if(newSphere == null) Debug.Log("Somos null");
-        if(diskManager == null) diskManager = GameObject.Find("DiskManager").GetComponent<DiskElementManager>();;
+        if (newSphere == null) Debug.Log("Somos null");
+        if (diskManager == null) diskManager = GameObject.Find("DiskManager").GetComponent<DiskElementManager>(); 
         diskManager.AgregarEsferaAlDisco(newSphere, i, true, false);
+        if (!newSphere.GetComponent<ElementMovement>().esInteractuable)
+        {
+            Esfera esferaScript = newSphere.GetComponent<Esfera>();
+            esferaScript.DisableRayGrabChildren();
+        }
     }
 
     public int GetHighestElementIndex() => highestElementIndex;

@@ -77,7 +77,7 @@ public class DiskElementManager : MonoBehaviour
     }
 
     private IEnumerator esperarYSpawnear(){
-        Vector3 posEsfera = grabPoint.position;
+        Vector3 posEsfera = grabPoint.position + new Vector3(-1f, 0f, 0f);
         GameObject newSphere = Instantiate(spherePrefab, posEsfera, Quaternion.identity, spawnArea);
         string element = ElementSelector.GetRandomElement(true);
         while(element == "+" && contarMas() > 3){
@@ -89,6 +89,11 @@ public class DiskElementManager : MonoBehaviour
             changeMinusChecker();
         }else{
             newSphere.GetComponent<ElementMovement>().esInteractuable = true;
+        }
+        if (!newSphere.GetComponent<ElementMovement>().esInteractuable)
+        {
+            Esfera esferaScript = newSphere.GetComponent<Esfera>();
+            esferaScript.DisableRayGrabChildren();
         }
         esferaActual = newSphere;
         yield return new WaitForSeconds(0.5f);

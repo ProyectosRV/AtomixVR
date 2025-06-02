@@ -1,6 +1,4 @@
 using UnityEngine;
-using Oculus.Interaction;
-using Oculus.Interaction.HandGrab;
 using System.Collections.Generic;
 
 public class NextElementSpawner : MonoBehaviour
@@ -87,7 +85,7 @@ public void PrepareNextElement()
 
     Renderer r = spherePrefab.GetComponentInChildren<Renderer>();
 
-    Vector3 posicion = ringCenter.position;
+    Vector3 posicion = ringCenter.position + new Vector3(0f, 0f, 0f);
 ;
     posicion.y = ringCenter.position.y;
 
@@ -95,12 +93,6 @@ public void PrepareNextElement()
     visualPreviewPoint.position = posicion;
 
     currentVisual = Instantiate(spherePrefab, posicion, Quaternion.identity, spawnArea);
-    // Activar interacción VR en la esfera central
-        var grab = currentVisual.GetComponent<HandGrabInteractable>();
-        if (grab != null) grab.enabled = true;
-
-        var events = currentVisual.GetComponent<InteractableUnityEventWrapper>();
-        if (events != null) events.enabled = true;
 
     Element e = currentVisual.GetComponent<Element>();
     if (e != null)
@@ -135,6 +127,10 @@ public void PrepareNextElement()
         em.esInteractuable = false;
         canGrab = false;
         DiskElementManager.changeMinusChecker();
+    }
+    if(!em.esInteractuable){
+        Esfera esferaScript = currentVisual.GetComponent<Esfera>();
+        esferaScript.DisableRayGrabChildren();
     }
     DiskElementManager diskManager = GameObject.Find("DiskManager").GetComponent<DiskElementManager>();
     diskManager.esferaActual = currentVisual;

@@ -1,4 +1,5 @@
 using UnityEngine;
+using Oculus.Interaction;
 
 public class Esfera : MonoBehaviour
 {
@@ -79,7 +80,8 @@ public class Esfera : MonoBehaviour
         }
     }
 
-    public void ActualizarEscalaTexto(float escala){
+    public void ActualizarEscalaTexto(float escala)
+    {
         if (textMeshActual == null)
         {
             textMeshActual = GetComponentInChildren<TextMesh>();
@@ -91,4 +93,14 @@ public class Esfera : MonoBehaviour
         }
     }
 
-} 
+    public void DisableRayGrabChildren()
+    {
+        Debug.Log("Entra a desactivar");
+        foreach (Transform child in this.transform)
+        {
+            child.gameObject.SetActive(false);
+
+        }
+
+    }
+}
