@@ -123291,7 +123291,8 @@ MonoBehaviour:
   interactableLayerName: Interactuable
   antimatterLayerName: Antimater
   raycastDistance: Infinity
-  rayOriginObject: {fileID: 811399146}
+  rightRayOriginObject: {fileID: 1736305379}
+  leftRayOriginObject: {fileID: 770822003}
   grabDelaySeconds: 0.75
 --- !u!114 &2005751670
 MonoBehaviour:
