@@ -289,12 +289,12 @@ public class DiskElementManager : MonoBehaviour
         // Apagar audio ambiente
         if (AMB1AudioSource.isPlaying) AMB1AudioSource.Stop();
         if (AMB2AudioSource.isPlaying) AMB2AudioSource.Stop();
-
+        Debug.Log("KABOOM");
         // Encender audio final
         if (!FINALAudioSource.isPlaying) FINALAudioSource.Play();
-
+        Debug.Log("Finalizando juego, esfera mayor: " + esferaMayor.name + " con elemento: " + elementoMayor.elementName);
         // Game Over UI
-        Vector3 posFixed = new Vector3(puntoGameOver.position.x + 4.5f, puntoGameOver.position.y, puntoGameOver.position.z);
+        Vector3 posFixed = new Vector3(puntoGameOver.position.x + 7f, puntoGameOver.position.y, puntoGameOver.position.z);
         GameOver gameOverHandler = GameObject.Find("GameOver").GetComponent<GameOver>();
         gameOverHandler.Actualizar(elementoMayor, score.GetScore());
         StartCoroutine(MoverCam(camara, posFixed, 3f));
@@ -305,7 +305,7 @@ public class DiskElementManager : MonoBehaviour
     private IEnumerator EsperarYMandarAEscena()
     {
         yield return new WaitForSeconds(15f);
-        SceneManager.LoadScene("GameOver");
+        SceneManager.LoadScene("Menu");
     }
 
     private IEnumerator MoverCam(Transform cam, Vector3 pos, float duracion){

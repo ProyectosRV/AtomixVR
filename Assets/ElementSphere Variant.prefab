@@ -119,6 +119,18 @@ PrefabInstance:
       propertyPath: m_IsKinematic
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5480423635818734098, guid: 2d337108d3abe5a479eacd0305ebc9ba, type: 3}
+      propertyPath: id
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 5480423635818734098, guid: 2d337108d3abe5a479eacd0305ebc9ba, type: 3}
+      propertyPath: elementName
+      value: Li
+      objectReference: {fileID: 0}
+    - target: {fileID: 5480423635818734098, guid: 2d337108d3abe5a479eacd0305ebc9ba, type: 3}
+      propertyPath: atomicNumber
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 7835829555627845837, guid: 2d337108d3abe5a479eacd0305ebc9ba, type: 3}
       propertyPath: m_Name
       value: ElementSphere Variant
@@ -126,6 +138,10 @@ PrefabInstance:
     - target: {fileID: 7835829555627845837, guid: 2d337108d3abe5a479eacd0305ebc9ba, type: 3}
       propertyPath: m_TagString
       value: Element
+      objectReference: {fileID: 0}
+    - target: {fileID: 7975227308436759674, guid: 2d337108d3abe5a479eacd0305ebc9ba, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 9038314218939024592, guid: 2d337108d3abe5a479eacd0305ebc9ba, type: 3}
       propertyPath: m_LocalPosition.x
