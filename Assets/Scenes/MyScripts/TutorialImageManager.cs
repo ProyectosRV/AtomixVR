@@ -50,8 +50,8 @@ public class TutorialImageManager : MonoBehaviour
 
     void MostrarSiguienteImagen()
     {
-        // Limitar el número de imágenes a 6 (índice de 0 a 5 para 6 imágenes)
-        if (currentIndex > 5)
+        // Limitar el número de imágenes a 6 (índice de 0 a 6 para 7 imágenes)
+        if (currentIndex > 6)
         {
             // Hacer la imagen invisible (transparente)
             tutorialImage.enabled = false;
@@ -64,7 +64,7 @@ public class TutorialImageManager : MonoBehaviour
         }
 
         // Mostrar la siguiente imagen en el índice
-        string spritePath = "Imagenes_guia/" + (currentIndex + 2); // Las imágenes van de 2.png a 7.png
+        string spritePath = "Imagenes_guia/" + (currentIndex + 1); // Las imágenes van de 2.png a 7.png
         Sprite sprite = Resources.Load<Sprite>(spritePath);
 
         if (sprite != null)
