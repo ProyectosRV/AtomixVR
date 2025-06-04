@@ -6,9 +6,8 @@ using UnityEngine.XR;
 public class TutorialImageManager : MonoBehaviour
 {
     public Image tutorialImage; // Asignar en el inspector (UI > Image en el Canvas)
-    public float cooldown = 0.5f;
+    public float cooldown = 0.2f;
 
-    private List<Sprite> sprites = new List<Sprite>();
     private int currentIndex = 0;
     private bool puedeAvanzar = true;
 
@@ -17,18 +16,10 @@ public class TutorialImageManager : MonoBehaviour
 
     void Start()
     {
-        // Cargar las 7 imágenes desde Resources/Imagenes_guia/2.png hasta 7.png
-        for (int i = 2; i <= 7; i++)
-        {
-            Sprite sprite = Resources.Load<Sprite>("Imagenes_guia/" + i);
-            if (sprite != null)
-                sprites.Add(sprite);
-            else
-                Debug.LogWarning("❌ No se encontró la imagen: img" + i);
-        }
-
+        // Iniciar la imagen como invisible
         tutorialImage.enabled = false;
 
+        // Asignar los dispositivos de entrada de los controles
         List<InputDevice> devices = new List<InputDevice>();
         InputDevices.GetDevicesAtXRNode(XRNode.RightHand, devices);
         if (devices.Count > 0) rightController = devices[0];
@@ -44,6 +35,7 @@ public class TutorialImageManager : MonoBehaviour
 
         if (puedeAvanzar)
         {
+            // Detecta cuando se presiona el botón A (derecho) o el botón X (izquierdo)
             if (rightController.TryGetFeatureValue(CommonUsages.primaryButton, out bool aPressed) && aPressed)
             {
                 MostrarSiguienteImagen();
@@ -58,25 +50,42 @@ public class TutorialImageManager : MonoBehaviour
 
     void MostrarSiguienteImagen()
     {
-        if (currentIndex < sprites.Count)
+        // Limitar el número de imágenes a 6 (índice de 0 a 5 para 6 imágenes)
+        if (currentIndex > 5)
         {
-            tutorialImage.sprite = sprites[currentIndex];
-            tutorialImage.color = Color.white;
-            tutorialImage.enabled = true;
-            Debug.Log("✅ Mostrando imagen: " + currentIndex);
+            // Hacer la imagen invisible (transparente)
+            tutorialImage.enabled = false;
+            puedeAvanzar = false;
+            Invoke(nameof(ReactivarBoton), cooldown);
+            Debug.Log("✅ Fin de las imágenes, esperando nueva entrada...");
+            // Reiniciar el ciclo cuando se presione el botón nuevamente
+            currentIndex = 0; // Reinicia el ciclo a la primera imagen
+            return; // No hacer nada más
+        }
+
+        // Mostrar la siguiente imagen en el índice
+        string spritePath = "Imagenes_guia/" + (currentIndex + 2); // Las imágenes van de 2.png a 7.png
+        Sprite sprite = Resources.Load<Sprite>(spritePath);
+
+        if (sprite != null)
+        {
+            tutorialImage.sprite = sprite;
+            tutorialImage.color = Color.white; // Asegura que la imagen sea visible
+            tutorialImage.enabled = true; // Hacemos visible la imagen
+            //Debug.Log("✅ Mostrando imagen: " + (currentIndex + 2)); // Muestra el índice correcto en el log
             currentIndex++;
         }
         else
         {
-            tutorialImage.enabled = false;
+            Debug.LogWarning("❌ No se encontró la imagen en la ruta: " + spritePath);
         }
 
-        puedeAvanzar = false;
-        Invoke(nameof(ReactivarBoton), cooldown);
+        puedeAvanzar = false; // Deshabilitar avance durante el cooldown
+        Invoke(nameof(ReactivarBoton), cooldown); // Reactivar el botón después del cooldown
     }
 
     void ReactivarBoton()
     {
-        puedeAvanzar = true;
+        puedeAvanzar = true; // Reactivar el botón para que se pueda presionar nuevamente
     }
 }
