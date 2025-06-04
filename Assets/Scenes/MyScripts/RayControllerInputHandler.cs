@@ -86,15 +86,6 @@ public class RayControllerInputHandler : MonoBehaviour
                 RaycastHit hit;
                 bool grabExitoso = false;
 
-                Debug.Log("📡 Casteando rayo desde GameObject: " + rayOrigin + " hacia " + rayDirection);
-
-                if (Physics.Raycast(ray, out hit, raycastDistance))
-                {
-                    Debug.Log("✅ Impacto sin máscara: " + hit.collider.gameObject.name);
-                    Debug.Log("🔎 Capa numérica: " + hit.collider.gameObject.layer);
-                    Debug.Log("🔎 Nombre capa: " + LayerMask.LayerToName(hit.collider.gameObject.layer));
-                }
-
                 if (Physics.Raycast(ray, out hit, raycastDistance, interactableLayerMask))
                 {
                     GameObject clickedObject = hit.collider.gameObject;
@@ -149,6 +140,29 @@ public class RayControllerInputHandler : MonoBehaviour
             }
 
             wasTriggerPressedLastFrame = triggerPressed;
+        }
+        if(controller.TryGetFeatureValue(CommonUsages.secondaryButton, out bool secondaryButtonPressed) && secondaryButtonPressed){
+            Debug.Log("🟣 Botón secundario presionado");
+            Ray ray = new Ray(rayOrigin, rayDirection);
+            RaycastHit hit;
+            bool grabExitoso = false;
+
+            if (Physics.Raycast(ray, out hit, raycastDistance, interactableLayerMask))
+            {
+                GameObject clickedObject = hit.collider.gameObject;
+                Debug.Log("🟢 Secondary sobre: " + clickedObject.name);
+
+                Element element = clickedObject.GetComponent<Element>();
+                ElementMovementOculus em = clickedObject.GetComponent<ElementMovementOculus>();
+                Esfera esfera = clickedObject.GetComponent<Esfera>();
+
+                if (em != null && element != null && em.pickedMinus)
+                {
+                    em.pickedMinus = false;
+                    element.SetElement("+");
+                    esfera.ActualizarTexto("+");
+                }                
+            }
         }
     }
 

@@ -6,23 +6,37 @@ public class Element : MonoBehaviour
     public string elementName;
     public int atomicNumber;
     public int id;
-    private Renderer sphereRenderer;
+    public Renderer sphereRenderer;
 
-public void SetElement(string name)
-{
-    elementName = name;
-    Debug.Log("Elemento ES: " + name);
-    atomicNumber = ElementSpawner.GetAtomicNumber(name);
-    id = ElementSpawner.GetID();
-    gameObject.name = "Element_" + name;
-    SetVisuals();
-}
+    public void SetElement(string name)
+    {
+        elementName = name;
+        Debug.Log("Elemento ES: " + name);
+        atomicNumber = ElementSpawner.GetAtomicNumber(name);
+        id = ElementSpawner.GetID();
+        gameObject.name = "Element_" + name;
+        SetVisuals();
+    }
 
     void SetVisuals()
     {
-        sphereRenderer = GetComponent<Renderer>();
+        if (sphereRenderer == null)
+            sphereRenderer = GetComponent<Renderer>();
+
+        if (sphereRenderer == null)
+        {
+            Debug.LogError("❌ No se encontró Renderer en " + gameObject.name);
+            return;
+        }
+
+        if (Application.isPlaying) 
+        {
+            sphereRenderer.material = new Material(sphereRenderer.sharedMaterial);
+        }
+
         sphereRenderer.material.color = GetColorForElement(elementName);
     }
+
 
     Color GetColorForElement(string element)
     {

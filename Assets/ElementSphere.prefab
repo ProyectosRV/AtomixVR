@@ -230,6 +230,7 @@ MonoBehaviour:
   elementName: 
   atomicNumber: 0
   id: 0
+  sphereRenderer: {fileID: 7975227308436759674}
 --- !u!114 &2634957420053572621
 MonoBehaviour:
   m_ObjectHideFlags: 0

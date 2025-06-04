@@ -16,6 +16,7 @@ public class DiskElementManager : MonoBehaviour
     private bool masEsperar = false;
     private float nuevaEscala = 1.0f;
     private static bool atomToMinusSelected = false;
+    private bool gameOverFlag = false;
     public GameObject esferaActual = null;
     public Transform grabPoint;
     public Transform camara;
@@ -153,12 +154,21 @@ public class DiskElementManager : MonoBehaviour
         if(generar && elementosEnDisco.Count < (maxEsferas + 1)){
             yield return esperarYSpawnear();
         }else if(elementosEnDisco.Count == (maxEsferas + 1)){
+            this.gameOverFlag = true;
             yield return new WaitForSeconds(1f);
             yield return gameOver();
         }
     }
 
     private IEnumerator gameOver(){
+        GameObject antimateria = GameObject.Find("AntimaterSphere");
+        if (antimateria != null)
+        {
+            antimateria.GetComponent<ElementMovementOculus>().esInteractuable = false;
+            Esfera antimateriaScript = antimateria.GetComponent<Esfera>();
+            if (antimateriaScript != null) antimateriaScript.DisableRayGrabChildren();
+        }
+        Debug.Log("Bankai");
         Score score = GameObject.Find("ScoreTable").transform.GetComponent<Score>();
         GameObject esferaMayor = null; 
         Element elementoMayor = null;
@@ -289,23 +299,23 @@ public class DiskElementManager : MonoBehaviour
         // Apagar audio ambiente
         if (AMB1AudioSource.isPlaying) AMB1AudioSource.Stop();
         if (AMB2AudioSource.isPlaying) AMB2AudioSource.Stop();
-
+        Debug.Log("KABOOM");
         // Encender audio final
         if (!FINALAudioSource.isPlaying) FINALAudioSource.Play();
-
+        Debug.Log("Finalizando juego, esfera mayor: " + esferaMayor.name + " con elemento: " + elementoMayor.elementName);
         // Game Over UI
-        Vector3 posFixed = new Vector3(puntoGameOver.position.x + 4.5f, puntoGameOver.position.y, puntoGameOver.position.z);
+        Vector3 posFixed = new Vector3(puntoGameOver.position.x + 7f, puntoGameOver.position.y, puntoGameOver.position.z);
         GameOver gameOverHandler = GameObject.Find("GameOver").GetComponent<GameOver>();
         gameOverHandler.Actualizar(elementoMayor, score.GetScore());
-        StartCoroutine(MoverCam(camara, posFixed, 3f));
+        StartCoroutine(MoverCam(camara, posFixed, 10f));
         StartCoroutine(EsperarYMandarAEscena());
     }
 
 
     private IEnumerator EsperarYMandarAEscena()
     {
-        yield return new WaitForSeconds(15f);
-        SceneManager.LoadScene("GameOver");
+        yield return new WaitForSeconds(8f);
+        SceneManager.LoadScene("Menu");
     }
 
     private IEnumerator MoverCam(Transform cam, Vector3 pos, float duracion){
@@ -690,6 +700,10 @@ public class DiskElementManager : MonoBehaviour
     }
 
     public void activateAntimatter(){
+        if (gameOverFlag){
+            Debug.LogWarning("El juego ya está en Game Over. No se puede activar antimateria.");
+            return;
+        };
         Debug.Log("Activar antimateria");
         if (sonidoDeAntimateria != null && fusionAudioSource != null)
         {
