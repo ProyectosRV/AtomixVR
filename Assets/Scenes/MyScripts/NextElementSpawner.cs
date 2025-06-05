@@ -79,7 +79,7 @@ public void PrepareNextElement()
 
     if (currentVisual != null) Destroy(currentVisual);
 
-    currentElement = ElementSelector.GetRandomElement(true);
+    currentElement = ElementSelector.GetRandomElement(true, false);
     Vector3 directionToCamera = (Camera.main.transform.position - ringCenter.position).normalized;
     directionToCamera.y = 0f;
 

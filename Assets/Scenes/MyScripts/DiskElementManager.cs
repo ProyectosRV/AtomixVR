@@ -85,9 +85,9 @@ public class DiskElementManager : MonoBehaviour
     private IEnumerator esperarYSpawnear(){
         Vector3 posEsfera = grabPoint.position + new Vector3(1f, 0f, 0f);
         GameObject newSphere = Instantiate(spherePrefab, posEsfera, Quaternion.identity, spawnArea);
-        string element = ElementSelector.GetRandomElement(true);
+        string element = ElementSelector.GetRandomElement(true,false);
         while(element == "+" && contarMas() > 3){
-            element = ElementSelector.GetRandomElement(true);
+            element = ElementSelector.GetRandomElement(true,false);
         }
         newSphere.GetComponent<Element>().SetElement(element);
         if(element == "-"){

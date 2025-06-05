@@ -73,7 +73,7 @@ public partial class ElementSpawner : MonoBehaviour
         string element;
         do
         {
-            element = ElementSelector.GetRandomElement(false);
+            element = ElementSelector.GetRandomElement(false, true);
         } while ((element == "+" && (masIniciales > 0 || i == 0 || i == initialElements - 1)) ||
                 (comparar && element == elementoAnterior));
         if (comparar) comparar = false;
@@ -110,6 +110,8 @@ public partial class ElementSpawner : MonoBehaviour
 
     public static string GetElementByAtomicNumber(int atomicNumber)
     {
+        Debug.Log("Diccionario de elementos: " + string.Join(", ", atomicNumberToElement.Select(kvp => $"{kvp.Key}: {kvp.Value}")));
+        Debug.Log($"Buscando elemento con número atómico: {atomicNumber}");
         if (atomicNumberToElement.TryGetValue(atomicNumber, out var name))
             return name;
         return "Unknown";

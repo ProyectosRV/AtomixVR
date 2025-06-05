@@ -6,7 +6,7 @@ public static class ElementSelector
     private static float minusChance = 0f;
     private static float plusChance = 0.13f; // acumulada (0.07f + 0.13f = 0.20f)
 
-    public static string GetRandomElement(bool CanMinus)
+    public static string GetRandomElement(bool CanMinus, bool inicial)
     {
         float rand = Random.value;
 
@@ -22,7 +22,7 @@ public static class ElementSelector
         else{
             minusChance += 0.065f;
             plusChance += 0.08f;
-            return ElementRangeTracker.GetRandomElementInRange();
+            return ElementRangeTracker.GetRandomElementInRange(inicial);
         }
     }
 
