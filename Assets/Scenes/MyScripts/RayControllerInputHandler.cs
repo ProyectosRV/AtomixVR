@@ -10,7 +10,7 @@ public class RayControllerInputHandler : MonoBehaviour
 
     public string interactableLayerName = "Interactuable";
     public string antimatterLayerName = "Antimater";
-    public float raycastDistance = Mathf.Infinity;
+    public float raycastDistance = 50f;
 
     public Transform rightRayOriginObject;
     public Transform leftRayOriginObject;
@@ -49,14 +49,18 @@ public class RayControllerInputHandler : MonoBehaviour
 
     void Update()
     {
-        if (!rightController.isValid || !leftController.isValid)
+        if (!rightController.isValid && !leftController.isValid)
         {
             Start();
         }
         else
         {
-            CastRayFromInputDevice(rightController, rightRayOriginObject, ref wasTriggerPressedLastFrameRight);
-            CastRayFromInputDevice(leftController, leftRayOriginObject, ref wasTriggerPressedLastFrameLeft);
+            if (rightController.isValid){
+                CastRayFromInputDevice(rightController, rightRayOriginObject, ref wasTriggerPressedLastFrameRight);
+            }
+            if (leftController.isValid){
+                CastRayFromInputDevice(leftController, leftRayOriginObject, ref wasTriggerPressedLastFrameLeft);
+            }
         }
     }
 

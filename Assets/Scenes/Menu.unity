@@ -2159,7 +2159,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 618528ff190c7360caa64029fe6aada1, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 618528ff190c7360caa64029fe6aada1, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -2526,7 +2526,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: d82639a4cbb211076bdbe41eb40d4de2, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: d82639a4cbb211076bdbe41eb40d4de2, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -6434,7 +6434,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: d82639a4cbb211076bdbe41eb40d4de2, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: d82639a4cbb211076bdbe41eb40d4de2, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -7220,7 +7220,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: fa460f3bb902cbbde96a8f45074a67a7, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: fa460f3bb902cbbde96a8f45074a67a7, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0.642
@@ -8168,7 +8168,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: d82639a4cbb211076bdbe41eb40d4de2, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: d82639a4cbb211076bdbe41eb40d4de2, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -13223,7 +13223,6 @@ GameObject:
   - component: {fileID: 841207520}
   - component: {fileID: 841207522}
   - component: {fileID: 841207521}
-  - component: {fileID: 841207523}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -13349,40 +13348,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 841207519}
   m_CullTransparentMesh: 1
---- !u!114 &841207523
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 841207519}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6fcd2d0ed406e4e0093d1f6f1bf7c603, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Text: 'ATOMIX VR
-
-'
-  CharacterSpacing: 4
-  LineSpacing: 22
-  SpaceWidth: 8
-  BoxColliderIsTrigger: 0
-  Mass: 1
-  Drag: 0
-  AngularDrag: 0.05
-  UseGravity: 1
-  IsKinematic: 0
-  Interpolation: 0
-  CollisionDetection: 0
-  FreezePositionX: 0
-  FreezePositionY: 0
-  FreezePositionZ: 0
-  FreezeRotationX: 0
-  FreezeRotationY: 0
-  FreezeRotationZ: 0
-  BoxColliderAdded: 0
-  RigidbodyAdded: 0
 --- !u!1 &851702005
 GameObject:
   m_ObjectHideFlags: 0
@@ -17937,10 +17902,10 @@ Rigidbody:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1164924655}
-  serializedVersion: 5
+  serializedVersion: 4
   m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
+  m_Drag: 0
+  m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -19924,7 +19889,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: d82639a4cbb211076bdbe41eb40d4de2, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: d82639a4cbb211076bdbe41eb40d4de2, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -23018,10 +22983,10 @@ Rigidbody:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1520987425}
-  serializedVersion: 5
+  serializedVersion: 4
   m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0
+  m_Drag: 0
+  m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -24937,10 +24902,10 @@ Rigidbody:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1676764521}
-  serializedVersion: 5
+  serializedVersion: 4
   m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0
+  m_Drag: 0
+  m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -26929,10 +26894,10 @@ Rigidbody:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1804049916}
-  serializedVersion: 5
+  serializedVersion: 4
   m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
+  m_Drag: 0
+  m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}

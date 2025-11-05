@@ -30,20 +30,26 @@ public class TutorialImageManager : MonoBehaviour
 
     void Update()
     {
-        if (!rightController.isValid || !leftController.isValid)
-            Start(); // Reintenta detectar
-
-        if (puedeAvanzar)
+        if (!rightController.isValid && !leftController.isValid)
         {
-            // Detecta cuando se presiona el botón A (derecho) o el botón X (izquierdo)
-            if (rightController.TryGetFeatureValue(CommonUsages.primaryButton, out bool aPressed) && aPressed)
+            Start();
+        }
+        else
+        {
+            if (puedeAvanzar)
             {
-                MostrarSiguienteImagen();
-            }
 
-            if (leftController.TryGetFeatureValue(CommonUsages.primaryButton, out bool xPressed) && xPressed)
-            {
-                MostrarSiguienteImagen();
+                
+                // Detecta cuando se presiona el botón A (derecho) o el botón X (izquierdo)
+                if (rightController.isValid && rightController.TryGetFeatureValue(CommonUsages.primaryButton, out bool aPressed) && aPressed)
+                {
+                    MostrarSiguienteImagen();
+                }
+
+                if (leftController.isValid && leftController.TryGetFeatureValue(CommonUsages.primaryButton, out bool xPressed) && xPressed)
+                {
+                    MostrarSiguienteImagen();
+                }
             }
         }
     }
