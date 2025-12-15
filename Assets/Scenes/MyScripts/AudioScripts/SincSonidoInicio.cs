@@ -8,15 +8,18 @@ public class SincronizarSonidosInicio : MonoBehaviour
 
     IEnumerator Start()
     {
-        // Espera el retraso inicial si lo has configurado
+        // Espera opcional antes de iniciar la sincronización
         yield return new WaitForSeconds(retrasoInicial);
 
-        // Reproduce cada fuente de audio
+        // Tiempo exacto en el que se reproducirán todos
+        double tiempoInicio = AudioSettings.dspTime + 0.1; // 100 ms en el futuro
+
         foreach (AudioSource fuente in fuentesDeAudio)
         {
             if (fuente != null && fuente.clip != null)
             {
-                fuente.Play();
+                // Programar reproducción sincronizada
+                fuente.PlayScheduled(tiempoInicio);
             }
             else
             {

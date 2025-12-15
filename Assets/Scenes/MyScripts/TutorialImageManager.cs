@@ -7,6 +7,8 @@ public class TutorialImageManager : MonoBehaviour
 {
     public Image tutorialImage; // Asignar en el inspector (UI > Image en el Canvas)
     public float cooldown = 0.2f;
+    public bool alturaAjustable = false;
+    public Camera targetCamera;
 
     private int currentIndex = 0;
     private bool puedeAvanzar = true;
@@ -16,6 +18,7 @@ public class TutorialImageManager : MonoBehaviour
 
     void Start()
     {
+
         // Iniciar la imagen como invisible
         tutorialImage.enabled = false;
 
@@ -26,6 +29,8 @@ public class TutorialImageManager : MonoBehaviour
 
         InputDevices.GetDevicesAtXRNode(XRNode.LeftHand, devices);
         if (devices.Count > 0) leftController = devices[0];
+
+
     }
 
     void Update()
@@ -56,6 +61,13 @@ public class TutorialImageManager : MonoBehaviour
 
     void MostrarSiguienteImagen()
     {
+        if (alturaAjustable && targetCamera != null)
+        {
+           Vector3 pos = transform.position;
+            pos.y = targetCamera.transform.position.y;
+            transform.position = pos;
+        }
+
         // Limitar el número de imágenes a 6 (índice de 0 a 6 para 7 imágenes)
         if (currentIndex > 6)
         {
